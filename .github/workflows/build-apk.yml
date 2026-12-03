@@ -1,78 +1,71 @@
-name: Build Android APK for Mosaedi
-​on:
-workflow_dispatch:
-push:
-branches: [ main ]
-​jobs:
-build-apk:
-runs-on: ubuntu-latest
-​steps:
-- name: Checkout Repository
-uses: actions/checkout@v4
-​- name: Set up Node.js
-uses: actions/setup-node@v4
-with:
-node-version: '20'
-​- name: Set up Java (JDK 17)
-uses: actions/setup-java@v4
-with:
-distribution: 'temurin'
-java-version: '17'
-​- name: Prepare Web Assets & Capacitor Project
-run: |
-set -e
-mkdir -p android-wrapper/www
-if [ -f "index.html" ]; then
-cp index.html android-wrapper/www/index.html
-elif [ -f "Index.html" ]; then
-cp Index.html android-wrapper/www/index.html
-else
-echo "Error: index.html or Index.html not found in repository root!"
-ls -la
-exit 1
-fi
-​cd android-wrapper
-npm init -y
-npm install @capacitor/core @capacitor/cli @capacitor/android
-npx cap init "Mosaedi" "com.mosaedi.assistant" --web-dir www
-npx cap add android
-​- name: Configure Arabic App Name & Notification Permissions
-run: |
-set -e
-node -e '
-const fs = require("fs");
-const stringsPath = "android-wrapper/android/app/src/main/res/values/strings.xml";
-if (fs.existsSync(stringsPath)) {
-let s = fs.readFileSync(stringsPath, "utf8");
-s = s.replace(/<string name="app_name">.?</string>/g, "<string name="app_name">مساعدي</string>");
-s = s.replace(/<string name="title_activity_main">.?</string>/g, "<string name="title_activity_main">مساعدي</string>");
-fs.writeFileSync(stringsPath, s, "utf8");
-}
-​const manifestPath = "android-wrapper/android/app/src/main/AndroidManifest.xml";
-if (fs.existsSync(manifestPath)) {
-let m = fs.readFileSync(manifestPath, "utf8");
-const perms = [
-"<uses-permission android:name="android.permission.POST_NOTIFICATIONS" />",
-"<uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />",
-"<uses-permission android:name="android.permission.USE_EXACT_ALARM" />",
-"<uses-permission android:name="android.permission.WAKE_LOCK" />",
-"<uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />",
-"<uses-permission android:name="android.permission.VIBRATE" />"
-].join("\n    ");
-if (!m.includes("POST_NOTIFICATIONS") && m.includes("<application")) {
-m = m.replace("<application", perms + "\n    <application");
-}
-fs.writeFileSync(manifestPath, m, "utf8");
-}
-'
-​- name: Build Debug APK with Gradle
-run: |
-set -e
-cd android-wrapper/android
-chmod +x gradlew
-./gradlew assembleDebug
-​- name: Upload APK Artifact
-uses: actions/upload-artifact@v4
-with:
-name: Mosaedi-App-APK
-path: android-wrapper/android/app/build/outputs/apk/debug/app-debug.apk
+  - name: Set up Java (JDK 17)
+    uses: actions/setup-java@v4
+    with:
+      distribution: 'temurin'
+      java-version: '17'
+
+  - name: Prepare Web Assets & Capacitor Project
+    run: |
+      set -e
+      mkdir -p android-wrapper/www
+      if [ -f "index.html" ]; then
+        cp index.html android-wrapper/www/index.html
+      elif [ -f "Index.html" ]; then
+        cp Index.html android-wrapper/www/index.html
+      else
+        echo "Error: index.html or Index.html not found in repository root!"
+        ls -la
+        exit 1
+      fi
+
+      cd android-wrapper
+      npm init -y
+      npm install @capacitor/core @capacitor/cli @capacitor/android
+      npx cap init "Mosaedi" "com.mosaedi.assistant" --web-dir www
+      npx cap add android
+
+  - name: Configure Arabic App Name & Notification Permissions
+    run: |
+      set -e
+      cat << 'EOF' > android-wrapper/configure.mjs
+      import fs from 'fs';
+
+      const stringsPath = 'android-wrapper/android/app/src/main/res/values/strings.xml';
+      if (fs.existsSync(stringsPath)) {
+        let s = fs.readFileSync(stringsPath, 'utf8');
+        s = s.replace(/<string name="app_name">.*?<\/string>/g, '<string name="app_name">مساعدي</string>');
+        s = s.replace(/<string name="title_activity_main">.*?<\/string>/g, '<string name="title_activity_main">مساعدي</string>');
+        fs.writeFileSync(stringsPath, s, 'utf8');
+      }
+
+      const manifestPath = 'android-wrapper/android/app/src/main/AndroidManifest.xml';
+      if (fs.existsSync(manifestPath)) {
+        let m = fs.readFileSync(manifestPath, 'utf8');
+        const perms = [
+          '<uses-permission android:name="android.permission.POST_NOTIFICATIONS" />',
+          '<uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />',
+          '<uses-permission android:name="android.permission.USE_EXACT_ALARM" />',
+          '<uses-permission android:name="android.permission.WAKE_LOCK" />',
+          '<uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />',
+          '<uses-permission android:name="android.permission.VIBRATE" />'
+        ].join('\n    ');
+        if (!m.includes('POST_NOTIFICATIONS') && m.includes('<application')) {
+          m = m.replace('<application', perms + '\n    <application');
+        }
+        fs.writeFileSync(manifestPath, m, 'utf8');
+      }
+      EOF
+      node android-wrapper/configure.mjs
+
+  - name: Build Debug APK with Gradle
+    run: |
+      set -e
+      cd android-wrapper/android
+      chmod +x gradlew
+      ./gradlew assembleDebug
+
+  - name: Upload APK Artifact
+    uses: actions/upload-artifact@v4
+    with:
+      name: Mosaedi-App-APK
+      path: android-wrapper/android/app/build/outputs/apk/debug/app-debug.apk
