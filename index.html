@@ -6,43 +6,13 @@
     <meta name="theme-color" content="#05080f">
     <title>مساعدي - المساعد الشخصي الذكي</title>
 
-    <!-- Tailwind CSS (مع بديل CSS ذاتي متكامل في حال بطء أو حجب CDN) -->
     <script src="https://cdn.tailwindcss.com" onerror="window.__cdnFailed=true"></script>
-    <!-- Google Fonts: Cairo -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <!-- FontAwesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
-    <script>
-        try {
-            if (window.tailwind) {
-                tailwind.config = {
-                    darkMode: 'class',
-                    theme: {
-                        extend: {
-                            fontFamily: {
-                                sans: ['Cairo', 'sans-serif'],
-                            },
-                            colors: {
-                                slate: {
-                                    850: '#151e2e',
-                                    900: '#0f172a',
-                                    950: '#090d16',
-                                }
-                            }
-                        }
-                    }
-                };
-            }
-        } catch (e) {
-            console.warn('Tailwind config skipped:', e);
-        }
-    </script>
-
     <style>
-        /* تنسيقات أساسية احتياطية لضمان ظهور الواجهة بوضوح حتى بدون CDN */
         *, *::before, *::after {
             box-sizing: border-box;
         }
@@ -71,8 +41,6 @@
         .justify-between { justify-content: space-between; }
         .justify-center { justify-content: center; }
         .justify-around { justify-content: space-around; }
-        .justify-start { justify-content: flex-start; }
-        .justify-end { justify-content: flex-end; }
         .shrink-0 { flex-shrink: 0; }
         .overflow-y-auto { overflow-y: auto; }
         .overflow-x-auto { overflow-x: auto; }
@@ -92,17 +60,14 @@
         .p-3 { padding: 0.75rem; }
         .p-4 { padding: 1rem; }
         .p-5 { padding: 1.25rem; }
-        .p-6 { padding: 1.5rem; }
         .px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
         .px-4 { padding-left: 1rem; padding-right: 1rem; }
-        .px-5 { padding-left: 1.25rem; padding-right: 1.25rem; }
         .py-1 { padding-top: 0.25rem; padding-bottom: 0.25rem; }
         .py-1\.5 { padding-top: 0.375rem; padding-bottom: 0.375rem; }
         .py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
         .py-2\.5 { padding-top: 0.625rem; padding-bottom: 0.625rem; }
         .py-3 { padding-top: 0.75rem; padding-bottom: 0.75rem; }
         .pb-24 { padding-bottom: 6rem; }
-        .gap-1 { gap: 0.25rem; }
         .gap-1\.5 { gap: 0.375rem; }
         .gap-2 { gap: 0.5rem; }
         .gap-2\.5 { gap: 0.625rem; }
@@ -112,7 +77,6 @@
         .space-y-3 > * + * { margin-top: 0.75rem; }
         .space-y-3\.5 > * + * { margin-top: 0.875rem; }
         .space-y-4 > * + * { margin-top: 1rem; }
-        .space-y-5 > * + * { margin-top: 1.25rem; }
         .bg-slate-900 { background-color: #0f172a; }
         .bg-slate-950 { background-color: #090d16; }
         .text-white { color: #ffffff; }
@@ -128,7 +92,6 @@
         .text-amber-400 { color: #fbbf24; }
         .border { border: 1px solid #1e293b; }
 
-        /* إطار التطبيق الكامل */
         #app-frame {
             position: relative;
             width: 100%;
@@ -157,35 +120,14 @@
             }
         }
 
-        /* شريط التمرير */
-        ::-webkit-scrollbar {
-            width: 4px;
-            height: 4px;
-        }
-        ::-webkit-scrollbar-track {
-            background: rgba(15, 23, 42, 0.5);
-        }
-        ::-webkit-scrollbar-thumb {
-            background: rgba(99, 102, 241, 0.3);
-            border-radius: 10px;
-        }
-        .no-scrollbar::-webkit-scrollbar {
-            display: none;
-        }
-        .no-scrollbar {
-            -ms-overflow-style: none;
-            scrollbar-width: none;
-        }
+        ::-webkit-scrollbar { width: 4px; height: 4px; }
+        ::-webkit-scrollbar-track { background: rgba(15, 23, 42, 0.5); }
+        ::-webkit-scrollbar-thumb { background: rgba(99, 102, 241, 0.3); border-radius: 10px; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
-        /* توهج ناعم */
-        .glow-indigo {
-            box-shadow: 0 0 25px -5px rgba(99, 102, 241, 0.35);
-        }
-        .glow-emerald {
-            box-shadow: 0 0 20px -5px rgba(16, 185, 129, 0.25);
-        }
+        .glow-indigo { box-shadow: 0 0 25px -5px rgba(99, 102, 241, 0.35); }
 
-        /* تحريك الاختيار */
         .custom-checkbox:checked + div {
             background-color: #10b981;
             border-color: #10b981;
@@ -199,7 +141,7 @@
             to { opacity: 1; transform: translateY(0); }
         }
         .animate-slide-up {
-            animation: slideUp 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            animation: slideUp 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
         }
 
         @keyframes dropDown {
@@ -212,7 +154,6 @@
             animation: dropDown 4.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
         }
 
-        /* شاشة خطأ احتياطية في حال حدوث استثناء غير متوقع */
         #runtime-error-banner {
             display: none;
             position: fixed;
@@ -233,24 +174,10 @@
 
     <div id="runtime-error-banner"></div>
 
-    <!-- Mobile App Frame Container -->
     <div id="app-frame">
 
-        <!-- Simulated Phone Status Bar (Desktop Preview Only) -->
-        <div class="hidden sm:flex justify-between items-center px-7 pt-3 pb-1 text-xs text-slate-400 select-none bg-slate-950 z-20">
-            <span class="font-semibold tracking-wider">12:07 ص</span>
-            <div class="w-24 h-5 bg-black rounded-full border border-slate-800/80 flex items-center justify-end px-2">
-                <div class="w-2 h-2 rounded-full bg-indigo-500/60"></div>
-            </div>
-            <div class="flex items-center gap-1.5">
-                <i class="fas fa-signal text-[10px]"></i>
-                <i class="fas fa-wifi text-[10px]"></i>
-                <i class="fas fa-battery-three-quarters text-xs text-emerald-400"></i>
-            </div>
-        </div>
-
-        <!-- Simulated Smart Notification Banner (Toast) -->
-        <div id="smart-toast" class="hidden absolute top-10 left-1/2 -translate-x-1/2 w-[90%] z-50 bg-slate-900/95 backdrop-blur-md border border-indigo-500/40 rounded-2xl p-3.5 shadow-2xl glow-indigo">
+        <!-- Smart Notification Banner -->
+        <div id="smart-toast" class="hidden absolute top-4 left-1/2 -translate-x-1/2 w-[90%] z-50 bg-slate-900/95 border border-indigo-500/40 rounded-2xl p-3.5 shadow-2xl glow-indigo">
             <div class="flex items-start gap-3">
                 <div class="w-9 h-9 rounded-xl bg-indigo-500/20 border border-indigo-500/30 flex items-center justify-center text-indigo-400 shrink-0 mt-0.5">
                     <i class="fas fa-bell"></i>
@@ -268,7 +195,7 @@
         <!-- Top App Header -->
         <header class="px-5 pt-4 pb-3 bg-slate-950/90 border-b border-slate-800/60 flex justify-between items-center z-10 shrink-0">
             <div class="flex items-center gap-2.5">
-                <button id="back-btn" onclick="exitSectionDetail()" class="hidden w-8 h-8 rounded-xl bg-slate-900 border border-slate-800 text-slate-300 hover:text-white items-center justify-center transition">
+                <button id="back-btn" onclick="handleBackNavigation()" class="hidden w-8 h-8 rounded-xl bg-slate-900 border border-slate-800 text-slate-300 hover:text-white items-center justify-center transition">
                     <i class="fas fa-arrow-right text-xs"></i>
                 </button>
                 <div>
@@ -289,9 +216,7 @@
         </header>
 
         <!-- Main Scrollable Content Area -->
-        <main id="main-content" class="flex-1 overflow-y-auto px-5 py-4 space-y-5 pb-24">
-            <!-- يتم حقن المحتوى تلقائياً -->
-        </main>
+        <main id="main-content" class="flex-1 overflow-y-auto px-5 py-4 space-y-5 pb-24"></main>
 
         <!-- Bottom Navigation Bar -->
         <nav class="absolute bottom-0 inset-x-0 bg-slate-900/95 border-t border-slate-800/80 px-3 py-2 flex justify-around items-center z-20">
@@ -315,8 +240,6 @@
             </button>
         </nav>
 
-        <!-- ================= MODALS ================= -->
-
         <!-- 1. Add Task Modal -->
         <div id="add-task-modal" class="hidden absolute inset-0 bg-black/80 z-40 flex items-end sm:items-center justify-center p-4">
             <div class="w-full bg-slate-900 border border-slate-800 rounded-3xl p-5 space-y-4 animate-slide-up">
@@ -337,26 +260,47 @@
                             <select id="task-category-select" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2.5 text-sm text-white"></select>
                         </div>
                         <div>
-                            <label class="block text-xs text-slate-400 mb-1">الوقت / التذكير</label>
-                            <input type="text" id="task-time-input" placeholder="مثال: 08:30 م" value="09:00 م" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 text-sm text-white">
+                            <label class="block text-xs text-slate-400 mb-1">التاريخ</label>
+                            <input type="date" id="task-date-input" required class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2.5 text-sm text-white font-mono">
                         </div>
                     </div>
                     <div>
-                        <label class="block text-xs text-slate-400 mb-1">الأولوية</label>
+                        <label class="block text-xs text-slate-400 mb-1">الوقت (الساعة والدقائق)</label>
                         <div class="grid grid-cols-3 gap-2">
-                            <label class="cursor-pointer">
-                                <input type="radio" name="priority" value="high" class="peer hidden">
-                                <div class="text-center py-2 rounded-xl border border-slate-800 bg-slate-950 text-xs text-slate-400 font-semibold">عالية 🔥</div>
-                            </label>
-                            <label class="cursor-pointer">
-                                <input type="radio" name="priority" value="medium" checked class="peer hidden">
-                                <div class="text-center py-2 rounded-xl border border-slate-800 bg-slate-950 text-xs text-slate-400 font-semibold">متوسطة ⚡</div>
-                            </label>
-                            <label class="cursor-pointer">
-                                <input type="radio" name="priority" value="low" class="peer hidden">
-                                <div class="text-center py-2 rounded-xl border border-slate-800 bg-slate-950 text-xs text-slate-400 font-semibold">عادية 🌿</div>
-                            </label>
+                            <select id="task-hour-select" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-2 py-2.5 text-xs text-white font-mono text-center">
+                                <option value="01">01</option>
+                                <option value="02">02</option>
+                                <option value="03">03</option>
+                                <option value="04">04</option>
+                                <option value="05">05</option>
+                                <option value="06">06</option>
+                                <option value="07">07</option>
+                                <option value="08">08</option>
+                                <option value="09" selected>09</option>
+                                <option value="10">10</option>
+                                <option value="11">11</option>
+                                <option value="12">12</option>
+                            </select>
+                            <select id="task-minute-select" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-2 py-2.5 text-xs text-white font-mono text-center">
+                                <option value="00" selected>00</option>
+                                <option value="05">05</option>
+                                <option value="10">10</option>
+                                <option value="15">15</option>
+                                <option value="20">20</option>
+                                <option value="25">25</option>
+                                <option value="30">30</option>
+                                <option value="35">35</option>
+                                <option value="40">40</option>
+                                <option value="45">45</option>
+                                <option value="50">50</option>
+                                <option value="55">55</option>
+                            </select>
+                            <select id="task-period-select" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-2 py-2.5 text-xs text-white font-bold text-center">
+                                <option value="ص">صباحاً (ص)</option>
+                                <option value="م" selected>مساءً (م)</option>
+                            </select>
                         </div>
+                        <p class="text-[10px] text-indigo-300 mt-1">سيتم إرسال إشعار قبل الموعد بـ 5 دقائق.</p>
                     </div>
                     <button type="submit" class="w-full py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-sm transition">
                         حفظ المهمة وضبط التنبيه
@@ -379,39 +323,6 @@
                         <label class="block text-xs text-slate-400 mb-1">اسم القسم</label>
                         <input type="text" id="section-name-input" required placeholder="مثال: تعلم البرمجة، العائلة..." class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 text-sm text-white">
                     </div>
-                    <div>
-                        <label class="block text-xs text-slate-400 mb-1.5">اختر أيقونة ولون القسم</label>
-                        <div class="grid grid-cols-4 gap-2">
-                            <label class="cursor-pointer">
-                                <input type="radio" name="sec-style" value="laptop-code|purple" checked class="hidden">
-                                <div class="py-2.5 rounded-xl border border-slate-800 bg-slate-950 flex flex-col items-center gap-1 text-purple-400">
-                                    <i class="fas fa-laptop-code"></i>
-                                    <span class="text-[10px]">تطوير</span>
-                                </div>
-                            </label>
-                            <label class="cursor-pointer">
-                                <input type="radio" name="sec-style" value="heart|rose" class="hidden">
-                                <div class="py-2.5 rounded-xl border border-slate-800 bg-slate-950 flex flex-col items-center gap-1 text-rose-400">
-                                    <i class="fas fa-heart"></i>
-                                    <span class="text-[10px]">شخصي</span>
-                                </div>
-                            </label>
-                            <label class="cursor-pointer">
-                                <input type="radio" name="sec-style" value="graduation-cap|cyan" class="hidden">
-                                <div class="py-2.5 rounded-xl border border-slate-800 bg-slate-950 flex flex-col items-center gap-1 text-cyan-400">
-                                    <i class="fas fa-graduation-cap"></i>
-                                    <span class="text-[10px]">تعلم</span>
-                                </div>
-                            </label>
-                            <label class="cursor-pointer">
-                                <input type="radio" name="sec-style" value="star|amber" class="hidden">
-                                <div class="py-2.5 rounded-xl border border-slate-800 bg-slate-950 flex flex-col items-center gap-1 text-amber-400">
-                                    <i class="fas fa-star"></i>
-                                    <span class="text-[10px]">أهداف</span>
-                                </div>
-                            </label>
-                        </div>
-                    </div>
                     <button type="submit" class="w-full py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-sm transition">
                         إنشاء القسم
                     </button>
@@ -429,16 +340,16 @@
                     </button>
                 </div>
                 <form onsubmit="handleAddFinanceTransaction(event)" class="space-y-3.5">
-                    <div class="grid grid-cols-2 gap-2 p-1 bg-slate-950 rounded-2xl border border-slate-800">
-                        <label class="cursor-pointer">
+                    <div id="fin-type-selector" class="grid grid-cols-2 gap-2 p-1.5 bg-slate-950 rounded-2xl border border-slate-800">
+                        <label class="cursor-pointer" onclick="updateFinanceTypeUI()">
                             <input type="radio" name="fin-type" value="expense" checked class="hidden">
-                            <div class="text-center py-2 rounded-xl text-xs font-bold text-rose-400">
+                            <div id="fin-pill-expense" class="text-center py-2.5 rounded-xl text-xs font-extrabold transition border">
                                 <i class="fas fa-arrow-trend-down ml-1"></i> مصروف (-)
                             </div>
                         </label>
-                        <label class="cursor-pointer">
+                        <label class="cursor-pointer" onclick="updateFinanceTypeUI()">
                             <input type="radio" name="fin-type" value="income" class="hidden">
-                            <div class="text-center py-2 rounded-xl text-xs font-bold text-emerald-400">
+                            <div id="fin-pill-income" class="text-center py-2.5 rounded-xl text-xs font-extrabold transition border">
                                 <i class="fas fa-arrow-trend-up ml-1"></i> دخل (+)
                             </div>
                         </label>
@@ -471,7 +382,7 @@
             </div>
         </div>
 
-        <!-- 4. Add Workout Exercise Modal -->
+        <!-- 4. Add Exercise Modal -->
         <div id="add-exercise-modal" class="hidden absolute inset-0 bg-black/80 z-40 flex items-end sm:items-center justify-center p-4">
             <div class="w-full bg-slate-900 border border-slate-800 rounded-3xl p-5 space-y-4 animate-slide-up">
                 <div class="flex justify-between items-center border-b border-slate-800 pb-3">
@@ -483,15 +394,15 @@
                 <form onsubmit="handleAddExercise(event)" class="space-y-3.5">
                     <div>
                         <label class="block text-xs text-slate-400 mb-1">اسم التمرين</label>
-                        <input type="text" id="ex-name-input" required placeholder="مثال: تمرين بطن، عقلة..." class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 text-sm text-white">
+                        <input type="text" id="ex-name-input" required placeholder="مثال: تمرين متوازي" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 text-sm text-white">
                     </div>
                     <div class="grid grid-cols-2 gap-3">
                         <div>
-                            <label class="block text-xs text-slate-400 mb-1">المجموعات / التكرار</label>
-                            <input type="text" id="ex-reps-input" required placeholder="3 مجموعات × 15" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 text-sm text-white">
+                            <label class="block text-xs text-slate-400 mb-1">المجموعات والتكرارات</label>
+                            <input type="text" id="ex-reps-input" required placeholder="3 × 12" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 text-sm text-white">
                         </div>
                         <div>
-                            <label class="block text-xs text-slate-400 mb-1">العضلة / النوع</label>
+                            <label class="block text-xs text-slate-400 mb-1">العضلة المستهدفة</label>
                             <select id="ex-muscle-select" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2.5 text-sm text-white">
                                 <option value="صدر وأكتاف">صدر وأكتاف</option>
                                 <option value="ظهر وذراعين">ظهر وذراعين</option>
@@ -501,58 +412,48 @@
                         </div>
                     </div>
                     <button type="submit" class="w-full py-3 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-bold text-sm transition">
-                        إضافة التمرين للجدول
+                        إضافة التمرين
                     </button>
                 </form>
             </div>
         </div>
 
-        <!-- 4B. Exercise Guide Modal -->
+        <!-- 5. Exercise Guide Modal -->
         <div id="exercise-guide-modal" class="hidden absolute inset-0 bg-black/85 z-50 flex items-end sm:items-center justify-center p-4">
-            <div class="w-full max-h-[88%] overflow-y-auto bg-slate-900 border border-rose-500/30 rounded-3xl p-5 space-y-4 animate-slide-up">
+            <div class="w-full max-h-[86%] flex flex-col bg-slate-900 border border-slate-800 rounded-3xl p-5 space-y-3.5 animate-slide-up">
                 <div class="flex justify-between items-start border-b border-slate-800 pb-3">
                     <div>
-                        <span id="guide-muscle-badge" class="inline-block px-2.5 py-0.5 rounded-lg bg-rose-500/15 text-rose-300 text-[11px] font-bold mb-1">صدر وأكتاف</span>
-                        <h3 id="guide-ex-title" class="text-lg font-extrabold text-white">تمرين الضغط</h3>
-                        <p id="guide-ex-reps" class="text-xs text-slate-400 mt-0.5 font-semibold">3 مجموعات × 15 تكرار</p>
+                        <span id="guide-muscle-badge" class="inline-block px-2.5 py-0.5 rounded-lg text-[10px] font-bold bg-rose-500/15 text-rose-300 border border-rose-500/30 mb-1">عضلة</span>
+                        <h3 id="guide-ex-title" class="text-base font-extrabold text-white">اسم التمرين</h3>
+                        <p id="guide-ex-reps" class="text-xs text-slate-400 mt-0.5">المجموعات</p>
                     </div>
-                    <button onclick="closeModal('exercise-guide-modal')" class="text-slate-400 hover:text-white w-8 h-8 rounded-xl bg-slate-800 flex items-center justify-center shrink-0">
+                    <button onclick="closeModal('exercise-guide-modal')" class="text-slate-400 hover:text-white w-8 h-8 rounded-lg bg-slate-800 flex items-center justify-center">
                         <i class="fas fa-times"></i>
                     </button>
                 </div>
-
-                <div class="bg-slate-950 border border-slate-800 rounded-2xl p-3 flex flex-col items-center">
-                    <div id="guide-svg-box" class="w-full h-40 flex items-center justify-center"></div>
-                </div>
-
-                <div class="space-y-2">
-                    <h4 class="text-xs font-extrabold text-white">خطوات الأداء الصحيح:</h4>
-                    <ol id="guide-steps-list" class="space-y-1.5 text-xs text-slate-300 list-decimal list-inside bg-slate-950/60 p-3 rounded-2xl border border-slate-800 leading-relaxed"></ol>
-                </div>
-
-                <div class="grid grid-cols-1 gap-2.5">
-                    <div class="bg-cyan-500/10 border border-cyan-500/25 rounded-2xl p-3">
-                        <div class="text-[11px] font-bold text-cyan-300 mb-0.5">طريقة التنفس الصحيحة:</div>
+                <div class="flex-1 overflow-y-auto space-y-3.5 pr-0.5">
+                    <div class="bg-slate-950 border border-slate-800 rounded-2xl p-2.5 h-36 flex items-center justify-center" id="guide-svg-box"></div>
+                    <div class="bg-slate-950/80 border border-slate-800/80 rounded-2xl p-3.5">
+                        <h4 class="text-xs font-extrabold text-emerald-400 mb-2">خطوات الأداء الصحيح</h4>
+                        <ol id="guide-steps-list" class="list-decimal list-inside space-y-1.5 text-xs text-slate-200 leading-relaxed"></ol>
+                    </div>
+                    <div class="bg-slate-950/80 border border-slate-800/80 rounded-2xl p-3">
+                        <h4 class="text-xs font-extrabold text-cyan-400 mb-1">التنفس الصحيح</h4>
                         <p id="guide-breathing-text" class="text-xs text-slate-300 leading-relaxed"></p>
                     </div>
-                    <div class="bg-amber-500/10 border border-amber-500/25 rounded-2xl p-3">
-                        <div class="text-[11px] font-bold text-amber-300 mb-0.5">أخطاء شائعة تجنبها:</div>
+                    <div class="bg-slate-950/80 border border-slate-800/80 rounded-2xl p-3">
+                        <h4 class="text-xs font-extrabold text-amber-400 mb-1">أخطاء شائعة تجنبها</h4>
                         <p id="guide-mistakes-text" class="text-xs text-slate-300 leading-relaxed"></p>
                     </div>
                 </div>
-
-                <div class="flex gap-2.5 pt-1">
-                    <button id="guide-toggle-done-btn" class="flex-1 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs flex items-center justify-center gap-1.5 transition">
-                        <span>تحديد كمكتمل</span>
-                    </button>
-                    <button id="guide-timer-btn" class="px-4 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-rose-300 font-bold text-xs flex items-center justify-center gap-1.5 transition">
-                        <span>مؤقت التمرين</span>
-                    </button>
+                <div class="grid grid-cols-2 gap-2.5 pt-2 border-t border-slate-800">
+                    <button id="guide-timer-btn" class="py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold">مؤقت الجلسة</button>
+                    <button id="guide-toggle-done-btn" class="py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold">تحديث حالة الإنجاز</button>
                 </div>
             </div>
         </div>
 
-        <!-- 5. Add Book Modal -->
+        <!-- 6. Add Book Modal -->
         <div id="add-book-modal" class="hidden absolute inset-0 bg-black/80 z-40 flex items-end sm:items-center justify-center p-4">
             <div class="w-full bg-slate-900 border border-slate-800 rounded-3xl p-5 space-y-4 animate-slide-up">
                 <div class="flex justify-between items-center border-b border-slate-800 pb-3">
@@ -563,93 +464,146 @@
                 </div>
                 <form onsubmit="handleAddBook(event)" class="space-y-3.5">
                     <div>
-                        <label class="block text-xs text-slate-400 mb-1">اسم الكتاب</label>
-                        <input type="text" id="book-title-input" required placeholder="مثال: العادات الذرية..." class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 text-sm text-white">
+                        <label class="block text-xs text-slate-400 mb-1">عنوان الكتاب</label>
+                        <input type="text" id="book-title-input" required placeholder="مثال: التفكير السريع والبطيء" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 text-sm text-white">
                     </div>
                     <div class="grid grid-cols-2 gap-3">
                         <div>
                             <label class="block text-xs text-slate-400 mb-1">إجمالي الصفحات</label>
-                            <input type="number" id="book-total-input" required min="10" value="250" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 text-sm text-white font-mono">
+                            <input type="number" id="book-total-input" required min="1" value="250" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2.5 text-sm text-white font-mono">
                         </div>
                         <div>
                             <label class="block text-xs text-slate-400 mb-1">الصفحة الحالية</label>
-                            <input type="number" id="book-current-input" required min="0" value="0" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 text-sm text-white font-mono">
+                            <input type="number" id="book-current-input" required min="0" value="0" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2.5 text-sm text-white font-mono">
                         </div>
                     </div>
-                    <button type="submit" class="w-full py-3 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white font-bold text-sm transition">
-                        حفظ الكتاب
+                    <button type="submit" class="w-full py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-sm transition">
+                        إضافة الكتاب
                     </button>
                 </form>
             </div>
         </div>
 
-        <!-- 6. Focus Pomodoro Timer Modal -->
-        <div id="pomodoro-modal" class="hidden absolute inset-0 bg-slate-950 z-50 flex flex-col justify-between p-6 animate-slide-up">
-            <div class="flex justify-between items-center">
-                <span class="px-3 py-1 rounded-full bg-indigo-500/10 border border-indigo-500/30 text-indigo-400 text-xs font-bold">
-                    وضع التركيز العميق
-                </span>
-                <button onclick="closePomodoro()" class="w-9 h-9 rounded-xl bg-slate-900 border border-slate-800 text-slate-400 hover:text-white flex items-center justify-center">
-                    <i class="fas fa-times"></i>
-                </button>
-            </div>
-
-            <div class="text-center space-y-6 my-auto">
-                <div>
-                    <p class="text-xs text-slate-400 mb-1">المهمة الحالية</p>
-                    <h3 id="pomo-task-title" class="text-xl font-bold text-white px-4">كتابة الفصل الثالث</h3>
+        <!-- 7. Exit Confirmation Modal -->
+        <div id="exit-confirm-modal" class="hidden absolute inset-0 bg-black/85 z-50 flex items-center justify-center p-5">
+            <div class="w-full bg-slate-900 border border-slate-700 rounded-3xl p-5 space-y-4 animate-slide-up text-center">
+                <div class="w-12 h-12 rounded-2xl bg-rose-500/15 border border-rose-500/30 text-rose-400 flex items-center justify-center mx-auto text-lg">
+                    <i class="fas fa-right-from-bracket"></i>
                 </div>
+                <div class="space-y-1">
+                    <h3 class="text-base font-extrabold text-white">تأكيد الخروج من التطبيق</h3>
+                    <p class="text-xs text-slate-300 leading-relaxed">أنت بالفعل في الصفحة الرئيسية. هل تريد الخروج من التطبيق الآن؟</p>
+                </div>
+                <div class="grid grid-cols-2 gap-2.5 pt-1">
+                    <button onclick="confirmExitApp(true)" class="py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-extrabold transition">
+                        موافق
+                    </button>
+                    <button onclick="confirmExitApp(false)" class="py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-extrabold transition">
+                        لا
+                    </button>
+                </div>
+            </div>
+        </div>
 
-                <div class="relative w-56 h-56 mx-auto flex items-center justify-center">
-                    <svg class="w-full h-full -rotate-90" viewBox="0 0 100 100">
-                        <circle cx="50" cy="50" r="45" fill="none" stroke="#1e293b" stroke-width="5"></circle>
-                        <circle id="pomo-ring" cx="50" cy="50" r="45" fill="none" stroke="#6366f1" stroke-width="5" stroke-dasharray="283" stroke-dashoffset="0" stroke-linecap="round"></circle>
+        <!-- 8. Prayer Follow-Up Modal -->
+        <div id="prayer-check-modal" class="hidden absolute inset-0 bg-black/85 z-50 flex items-center justify-center p-5">
+            <div class="w-full bg-slate-900 border border-emerald-500/35 rounded-3xl p-5 space-y-4 animate-slide-up text-center">
+                <div class="w-12 h-12 rounded-2xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 flex items-center justify-center mx-auto text-lg">
+                    <i class="fas fa-mosque"></i>
+                </div>
+                <div class="space-y-1">
+                    <span class="text-[11px] font-bold text-emerald-400">متابعة الصلاة اليومية</span>
+                    <h3 id="prayer-check-title" class="text-lg font-extrabold text-white">صلاة المغرب</h3>
+                    <p class="text-xs text-slate-300">صليت ولا لا؟</p>
+                </div>
+                <div class="grid grid-cols-2 gap-2.5 pt-1">
+                    <button onclick="recordPrayerAnswer(true)" class="py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold transition">
+                        نعم
+                    </button>
+                    <button onclick="recordPrayerAnswer(false)" class="py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-extrabold transition">
+                        لا
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 9. Prayer History Log Modal -->
+        <div id="prayer-log-modal" class="hidden absolute inset-0 bg-black/85 z-50 flex items-end sm:items-center justify-center p-4">
+            <div class="w-full max-h-[82%] flex flex-col bg-slate-900 border border-emerald-500/30 rounded-3xl p-5 space-y-3 animate-slide-up">
+                <div class="flex justify-between items-center border-b border-slate-800 pb-3">
+                    <div>
+                        <h3 class="text-base font-extrabold text-white">سجل صلواتي</h3>
+                        <p class="text-[11px] text-slate-400">بيانات الصلوات المسجلة (نعم / لا)</p>
+                    </div>
+                    <button onclick="closeModal('prayer-log-modal')" class="text-slate-400 hover:text-white w-8 h-8 rounded-xl bg-slate-800 flex items-center justify-center">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div id="prayer-log-list" class="flex-1 overflow-y-auto space-y-2 py-1"></div>
+            </div>
+        </div>
+
+        <!-- 10. Focus / Pomodoro Timer Modal -->
+        <div id="pomodoro-modal" class="hidden absolute inset-0 bg-black/85 z-50 flex items-center justify-center p-5">
+            <div class="w-full bg-slate-900 border border-slate-800 rounded-3xl p-6 text-center space-y-5 animate-slide-up">
+                <div class="flex justify-between items-center">
+                    <span class="text-xs font-bold text-indigo-400 bg-indigo-500/10 px-3 py-1 rounded-full">جلسة تركيز</span>
+                    <button onclick="closePomodoro()" class="text-slate-400 hover:text-white w-8 h-8 rounded-lg bg-slate-800 flex items-center justify-center">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div>
+                    <p class="text-xs text-slate-400">المهمة الحالية</p>
+                    <h3 id="pomo-task-title" class="text-base font-extrabold text-white mt-1 truncate">تركيز عميق</h3>
+                </div>
+                <div class="relative w-44 h-44 mx-auto flex items-center justify-center">
+                    <svg class="w-full h-full transform -rotate-90" viewBox="0 0 100 100">
+                        <circle cx="50" cy="50" r="45" fill="transparent" stroke="#1e293b" stroke-width="6"></circle>
+                        <circle id="pomo-ring" cx="50" cy="50" r="45" fill="transparent" stroke="#6366f1" stroke-width="6" stroke-dasharray="283" stroke-dashoffset="0" stroke-linecap="round"></circle>
                     </svg>
                     <div class="absolute inset-0 flex flex-col items-center justify-center">
-                        <span id="pomo-time-display" class="text-4xl font-extrabold text-white tracking-wider font-mono">25:00</span>
-                        <span id="pomo-status-text" class="text-xs text-indigo-400 mt-1 font-medium">جاهز للانطلاق</span>
+                        <span id="pomo-time-display" class="text-3xl font-extrabold text-white font-mono">25:00</span>
+                        <span class="text-[11px] text-slate-400 mt-1">دقيقة</span>
                     </div>
                 </div>
-
                 <div class="flex justify-center gap-2">
-                    <button onclick="setPomodoroTime(15)" class="px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-800 text-xs text-slate-300">15 دقيقة</button>
-                    <button onclick="setPomodoroTime(25)" class="px-3 py-1.5 rounded-xl bg-indigo-600/20 border border-indigo-500/50 text-xs text-indigo-300 font-bold">25 دقيقة</button>
-                    <button onclick="setPomodoroTime(45)" class="px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-800 text-xs text-slate-300">45 دقيقة</button>
+                    <button onclick="setPomodoroTime(15)" class="px-3 py-1.5 rounded-xl bg-slate-800 text-xs font-bold text-slate-300">15 د</button>
+                    <button onclick="setPomodoroTime(25)" class="px-3 py-1.5 rounded-xl bg-slate-800 text-xs font-bold text-slate-300">25 د</button>
+                    <button onclick="setPomodoroTime(45)" class="px-3 py-1.5 rounded-xl bg-slate-800 text-xs font-bold text-slate-300">45 د</button>
                 </div>
-            </div>
-
-            <div class="flex gap-3">
-                <button id="pomo-toggle-btn" onclick="togglePomodoro()" class="flex-1 py-3.5 rounded-2xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-sm flex items-center justify-center gap-2 transition">
-                    <span>ابدأ الجلسة</span>
-                </button>
-                <button onclick="resetPomodoro()" class="px-5 py-3.5 rounded-2xl bg-slate-900 border border-slate-800 text-slate-300 hover:text-white font-bold text-sm transition">
-                    <i class="fas fa-redo"></i>
-                </button>
+                <div class="flex gap-3">
+                    <button onclick="togglePomodoro()" id="pomo-toggle-btn" class="flex-1 py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-sm">
+                        ابدأ الجلسة
+                    </button>
+                    <button onclick="resetPomodoro()" class="px-4 py-3 rounded-2xl bg-slate-800 text-slate-300 font-bold text-sm">
+                        <i class="fas fa-rotate-right"></i>
+                    </button>
+                </div>
             </div>
         </div>
 
     </div>
 
     <script>
-        // التقاط أي خطأ تشغيل وعرضه بوضوح بدلاً من ترك الشاشة فارغة
         window.addEventListener('error', function (event) {
             try {
                 const banner = document.getElementById('runtime-error-banner');
                 if (banner) {
                     banner.style.display = 'block';
-                    banner.textContent = 'تنبيه برمجي: ' + (event.message || 'حدث خطأ غير متوقع');
+                    banner.textContent = 'تنبيه: ' + (event.message || 'حدث خطأ غير متوقع');
                 }
             } catch (_) {}
         });
 
         const STORAGE_KEY = 'mosaedi_assistant_state_v1';
+        const todayISO = new Date().toISOString().slice(0, 10);
 
         let currentTab = 'today';
         let activeSectionDetail = null;
         let selectedSectionFilter = 'all';
-        let selectedMuscleFilter = 'all';
         let writingSubTab = 'writing';
         let adhkarSubTab = 'morning';
+        let homeBackArmed = false;
 
         let categories = [
             { id: 'prayer', name: 'الصلاة', icon: 'fa-mosque', color: 'emerald', bgClass: 'bg-emerald-500/10', textClass: 'text-emerald-400', borderClass: 'border-emerald-500/30' },
@@ -690,12 +644,12 @@
                 done: false,
                 steps: [
                     'ضع يديك على الأرض بعرض أوسع قليلاً من مستوى الكتفين.',
-                    'اجعل جسمك في خط مستقيم تماماً من الرأس وحتى الكعبين مع شد عضلات البطن.',
-                    'انزل بصدرك ببطء نحو الأرض حتى يصبح مرفقاك بزاوية 45 درجة مع الجسم.',
-                    'ادفع الأرض بقوة للعودة إلى وضع البداية دون قفل المرفقين بالكامل.'
+                    'اجعل جسمك في خط مستقيم من الرأس حتى الكعبين مع شد البطن.',
+                    'انزل بصدرك ببطء حتى يصبح مرفقاك بزاوية 45 درجة مع الجسم.',
+                    'ادفع الأرض للعودة إلى وضع البداية.'
                 ],
-                breathing: 'خذ شهيقاً عميقاً أثناء النزول بالصدر، وأخرج زفيراً قوياً أثناء الدفع للأعلى.',
-                mistakes: 'تجنب تقوس أسفل الظهر أو رفع الأرداف للأعلى، ولا تفتح مرفقيك للخارج بزاوية 90 درجة.'
+                breathing: 'شهيق أثناء النزول، وزفير أثناء الدفع للأعلى.',
+                mistakes: 'تجنب تقوس أسفل الظهر أو رفع الأرداف.'
             },
             {
                 id: 102,
@@ -705,13 +659,13 @@
                 diagramKey: 'pullups',
                 done: false,
                 steps: [
-                    'أمسك بالبار بقبضة أوسع قليلاً من عرض الكتفين وراحتا اليدين للأمام.',
-                    'اسحب لوحي الكتف للأسفل وللخلف قبل بدء السحب.',
-                    'ارفع جسمك للأعلى حتى يتجاوز ذقنك مستوى البار مع إبقاء الصدر مرفوعاً.',
-                    'انزل ببطء وتحكم كامل حتى تستقيم ذراعاك مرة أخرى.'
+                    'أمسك بالبار بقبضة أوسع قليلاً من عرض الكتفين.',
+                    'اسحب لوحي الكتف للأسفل قبل بدء السحب.',
+                    'ارفع جسمك حتى يتجاوز ذقنك مستوى البار.',
+                    'انزل ببطء وتحكم كامل.'
                 ],
-                breathing: 'ازفر بقوة أثناء سحب جسمك للأعلى، واستنشق الهواء ببطء أثناء النزول.',
-                mistakes: 'تجنب أرجحة الجسم أو استخدام الزخم، ولا تكتفِ بنصف حركة في النزول.'
+                breathing: 'ازفر أثناء السحب للأعلى واستنشق أثناء النزول.',
+                mistakes: 'تجنب أرجحة الجسم أو استخدام الزخم.'
             },
             {
                 id: 103,
@@ -721,109 +675,28 @@
                 diagramKey: 'squats',
                 done: false,
                 steps: [
-                    'قف بحيث تكون قدماك بعرض الكتفين وأصابع القدم مائلة للخارج قليلاً.',
-                    'ادفع وركيك للخلف وكأنك تجلس على كرسي مع إبقاء صدرك مرفوعاً وظهرك مستقيماً.',
-                    'انزل حتى يصبح فخذاك موازيين للأرض على الأقل.',
-                    'ادفع الأرض بكعبي القدمين للعودة لوضع الوقوف وشد عضلات المؤخرة.'
+                    'قف بحيث تكون قدماك بعرض الكتفين.',
+                    'ادفع وركيك للخلف مع إبقاء الصدر مرفوعاً والظهر مستقيماً.',
+                    'انزل حتى يصبح فخذاك موازيين للأرض.',
+                    'ادفع بالكعبين للعودة لوضع الوقوف.'
                 ],
-                breathing: 'شهيق عميق عند النزول، وزفير قوي أثناء الصعود والوقوف.',
-                mistakes: 'لا تدع ركبتيك تنحنيان للداخل، وحافظ على ثبات الكعبين على الأرض طوال الحركة.'
-            },
-            {
-                id: 104,
-                name: 'تمرين الطعن الأمامي (Lunges)',
-                reps: '3 مجموعات × 12 لكل رجل',
-                muscle: 'أرجل',
-                diagramKey: 'lunges',
-                done: false,
-                steps: [
-                    'قف منتصب القامة ثم اخطُ خطوة واسعة للأمام بإحدى قدميك.',
-                    'انزل بجسمك عمودياً حتى تشكل كلتا الركبتين زاوية 90 درجة.',
-                    'تأكد أن الركبة الأمامية فوق الكاحل مباشرة والركبة الخلفية تقترب من الأرض دون لمسها.',
-                    'ادفع بكعب القدم الأمامية للعودة لوضع البداية وبدّل بين الرجلين.'
-                ],
-                breathing: 'استنشق أثناء النزول بالخطوة، وأخرج الزفير أثناء العودة لوضع الوقوف.',
-                mistakes: 'تجنب انحناء الجذع للأمام أو تقدم الركبة الأمامية كثيراً عن أصابع القدم.'
-            },
-            {
-                id: 105,
-                name: 'تمرين البلانك (Plank)',
-                reps: '3 جولات × 60 ثانية',
-                muscle: 'بطن وكارديو',
-                diagramKey: 'plank',
-                done: false,
-                steps: [
-                    'ارتكز على ساعديك وأصابع قدميك مع وضع المرفقين أسفل الكتفين مباشرة.',
-                    'شد عضلات البطن والأرداف بقوة للحفاظ على استقامة الجسم كلوح خشبي.',
-                    'انظر إلى الأرض للحفاظ على الرقبة في وضع محايد ومريح.',
-                    'اثبت على هذه الوضعية طوال المدة المحددة مع التركيز على التنفس الهادئ.'
-                ],
-                breathing: 'تنفس بانتظام وبهدوء (شهيق من الأنف وزفير من الفم) ولا تحبس أنفاسك أبداً.',
-                mistakes: 'تجنب هبوط الحوض للأسفل أو رفعه عالياً كالهرم.'
+                breathing: 'شهيق عند النزول، وزفير أثناء الصعود.',
+                mistakes: 'لا تدع الركبتين تنحنيان للداخل.'
             }
         ];
 
         function getExerciseDiagramSVG(key) {
-            const commonDefs = `
-                <defs>
-                    <marker id="arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
-                        <path d="M 0 1 L 10 5 L 0 9 z" fill="#fbbf24"/>
-                    </marker>
-                </defs>
-                <line x1="15" y1="125" x2="285" y2="125" stroke="#334155" stroke-width="2" stroke-dasharray="4 4"/>
-            `;
-
             const diagrams = {
-                pushups: `
-                    <svg viewBox="0 0 300 140" class="w-full h-full">
-                        ${commonDefs}
-                        <circle cx="225" cy="86" r="9" fill="#e2e8f0"/>
-                        <line x1="216" y1="92" x2="105" y2="122" stroke="#f8fafc" stroke-width="6" stroke-linecap="round"/>
-                        <polyline points="205,94 192,108 205,123" fill="none" stroke="#f43f5e" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-                        <text x="150" y="24" fill="#94a3b8" font-size="11" font-family="Cairo" text-anchor="middle">استقامة الظهر + نزول الصدر بزاوية 45°</text>
-                    </svg>`,
-                pullups: `
-                    <svg viewBox="0 0 300 140" class="w-full h-full">
-                        ${commonDefs}
-                        <line x1="70" y1="22" x2="230" y2="22" stroke="#64748b" stroke-width="5" stroke-linecap="round"/>
-                        <circle cx="150" cy="34" r="9" fill="#e2e8f0"/>
-                        <line x1="150" y1="45" x2="150" y2="85" stroke="#10b981" stroke-width="6" stroke-linecap="round"/>
-                        <line x1="150" y1="85" x2="150" y2="123" stroke="#f8fafc" stroke-width="5" stroke-linecap="round"/>
-                        <text x="150" y="75" fill="#94a3b8" font-size="10" font-family="Cairo" text-anchor="middle">الذقن فوق البار</text>
-                    </svg>`,
-                squats: `
-                    <svg viewBox="0 0 300 140" class="w-full h-full">
-                        ${commonDefs}
-                        <circle cx="185" cy="54" r="9" fill="#e2e8f0"/>
-                        <line x1="181" y1="63" x2="160" y2="92" stroke="#10b981" stroke-width="6" stroke-linecap="round"/>
-                        <polyline points="160,92 195,92 190,123" fill="none" stroke="#f43f5e" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
-                        <text x="160" y="25" fill="#94a3b8" font-size="10" font-family="Cairo" text-anchor="middle">الفخذ موازٍ للأرض + ظهر مستقيم</text>
-                    </svg>`,
-                lunges: `
-                    <svg viewBox="0 0 300 140" class="w-full h-full">
-                        ${commonDefs}
-                        <circle cx="155" cy="44" r="9" fill="#e2e8f0"/>
-                        <line x1="155" y1="54" x2="155" y2="88" stroke="#10b981" stroke-width="6" stroke-linecap="round"/>
-                        <polyline points="155,88 192,88 192,123" fill="none" stroke="#f43f5e" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
-                        <text x="150" y="22" fill="#94a3b8" font-size="10" font-family="Cairo" text-anchor="middle">زاوية 90° لكلتا الركبتين</text>
-                    </svg>`,
-                plank: `
-                    <svg viewBox="0 0 300 140" class="w-full h-full">
-                        ${commonDefs}
-                        <circle cx="225" cy="84" r="9" fill="#e2e8f0"/>
-                        <line x1="216" y1="90" x2="85" y2="122" stroke="#f8fafc" stroke-width="6" stroke-linecap="round"/>
-                        <text x="150" y="30" fill="#94a3b8" font-size="11" font-family="Cairo" text-anchor="middle">الجسم خط مستقيم + شد عضلات البطن</text>
-                    </svg>`
+                pushups: `<svg viewBox="0 0 300 140" class="w-full h-full"><line x1="15" y1="125" x2="285" y2="125" stroke="#334155" stroke-width="2" stroke-dasharray="4 4"/><circle cx="225" cy="86" r="9" fill="#e2e8f0"/><line x1="216" y1="92" x2="105" y2="122" stroke="#f8fafc" stroke-width="6" stroke-linecap="round"/><polyline points="205,94 192,108 205,123" fill="none" stroke="#f43f5e" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><text x="150" y="24" fill="#94a3b8" font-size="11" font-family="Cairo" text-anchor="middle">استقامة الظهر + نزول الصدر بزاوية 45°</text></svg>`,
+                pullups: `<svg viewBox="0 0 300 140" class="w-full h-full"><line x1="15" y1="125" x2="285" y2="125" stroke="#334155" stroke-width="2" stroke-dasharray="4 4"/><line x1="70" y1="22" x2="230" y2="22" stroke="#64748b" stroke-width="5" stroke-linecap="round"/><circle cx="150" cy="34" r="9" fill="#e2e8f0"/><line x1="150" y1="45" x2="150" y2="85" stroke="#10b981" stroke-width="6" stroke-linecap="round"/><line x1="150" y1="85" x2="150" y2="123" stroke="#f8fafc" stroke-width="5" stroke-linecap="round"/><text x="150" y="75" fill="#94a3b8" font-size="10" font-family="Cairo" text-anchor="middle">الذقن فوق البار</text></svg>`,
+                squats: `<svg viewBox="0 0 300 140" class="w-full h-full"><line x1="15" y1="125" x2="285" y2="125" stroke="#334155" stroke-width="2" stroke-dasharray="4 4"/><circle cx="185" cy="54" r="9" fill="#e2e8f0"/><line x1="181" y1="63" x2="160" y2="92" stroke="#10b981" stroke-width="6" stroke-linecap="round"/><polyline points="160,92 195,92 190,123" fill="none" stroke="#f43f5e" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><text x="160" y="25" fill="#94a3b8" font-size="10" font-family="Cairo" text-anchor="middle">الفخذ موازٍ للأرض + ظهر مستقيم</text></svg>`
             };
-
             return diagrams[key] || diagrams.pushups;
         }
 
         let financeTransactions = [
             { id: 201, type: 'income', title: 'دفعة مشروع كتابة وتصميم', amount: 4500, tag: 'راتب / عمل حر', date: 'اليوم، 11:00 ص' },
-            { id: 202, type: 'expense', title: 'وجبة غداء وقهوة', amount: 180, tag: 'طعام ومشروبات', date: 'اليوم، 03:15 م' },
-            { id: 203, type: 'expense', title: 'مواصلات وأوبر', amount: 85, tag: 'مواصلات', date: 'أمس' },
-            { id: 204, type: 'expense', title: 'شراء كتاب ورقي جديد', amount: 220, tag: 'كتب وتعليم', date: 'منذ يومين' }
+            { id: 202, type: 'expense', title: 'وجبة غداء وقهوة', amount: 180, tag: 'طعام ومشروبات', date: 'اليوم، 03:15 م' }
         ];
 
         let writingStats = {
@@ -838,11 +711,11 @@
         ];
 
         let tasks = [
-            { id: 1, title: 'صلاة الفجر وأذكار الصباح', category: 'prayer', time: '05:10 ص', priority: 'high', completed: true },
-            { id: 2, title: 'مراجعة خطة الشغل وتوزيع المهام', category: 'work', time: '09:30 ص', priority: 'high', completed: true },
-            { id: 3, title: 'كتابة 500 كلمة من الفصل الجديد', category: 'writing', subType: 'writing', time: '02:00 م', priority: 'medium', completed: false },
-            { id: 4, title: 'تمارين المقاومة والكارديو (30 دقيقة)', category: 'sports', time: '05:30 م', priority: 'high', completed: false },
-            { id: 5, title: 'قراءة 20 صفحة من كتاب العادات الذرية', category: 'writing', subType: 'reading', time: '09:30 م', priority: 'low', completed: false }
+            { id: 1, title: 'صلاة الفجر وأذكار الصباح', category: 'prayer', date: todayISO, time: '05:10 ص', priority: 'high', completed: true, notifiedPre: true },
+            { id: 2, title: 'مراجعة خطة الشغل وتوزيع المهام', category: 'work', date: todayISO, time: '09:30 ص', priority: 'high', completed: true, notifiedPre: true },
+            { id: 3, title: 'كتابة 500 كلمة من الفصل الجديد', category: 'writing', subType: 'writing', date: todayISO, time: '02:00 م', priority: 'medium', completed: false, notifiedPre: false },
+            { id: 4, title: 'تمارين المقاومة والكارديو (30 دقيقة)', category: 'sports', date: todayISO, time: '05:30 م', priority: 'high', completed: false, notifiedPre: false },
+            { id: 5, title: 'قراءة 20 صفحة من كتاب العادات الذرية', category: 'writing', subType: 'reading', date: todayISO, time: '09:30 م', priority: 'low', completed: false, notifiedPre: false }
         ];
 
         const prayerTimes = [
@@ -853,10 +726,19 @@
             { name: 'العشاء', time: '06:16 م', passed: false, next: false }
         ];
 
+        let prayerHistory = [
+            { id: 'p_init_1', prayerName: 'الفجر', date: todayISO, time: '05:21 ص', prayed: true },
+            { id: 'p_init_2', prayerName: 'الظهر', date: todayISO, time: '12:03 م', prayed: true }
+        ];
+
+        let pendingPrayerCheckName = null;
+        let triggeredPrayerPreAlerts = {};
+        let triggeredPrayerFollowups = {};
+
         let chatMessages = [
             {
                 sender: 'ai',
-                text: 'أهلاً بك يا صديقي! أنا مساعدك الشخصي الذكي.\n\nيمكنك إدارة مهامك في الصلاة والكتابة والقراءة والشغل والرياضة، وتسجيل مصاريفك ودخلك في قسم المالية، ومتابعة تمارينك وكتبك.',
+                text: 'أهلاً بك يا صديقي! أنا مساعدك الشخصي الذكي. اكتب أي مهمة أو ملاحظة وسأضيفها فوراً.',
                 time: '12:07 ص'
             }
         ];
@@ -870,6 +752,9 @@
                     writingStats,
                     readingBooks,
                     adhkarData,
+                    prayerHistory,
+                    triggeredPrayerPreAlerts,
+                    triggeredPrayerFollowups,
                     chatMessages,
                     workoutDoneMap: workoutExercises.reduce((acc, ex) => {
                         acc[ex.id] = ex.done;
@@ -893,6 +778,9 @@
                 if (data.writingStats) writingStats = data.writingStats;
                 if (Array.isArray(data.readingBooks)) readingBooks = data.readingBooks;
                 if (data.adhkarData) adhkarData = data.adhkarData;
+                if (Array.isArray(data.prayerHistory)) prayerHistory = data.prayerHistory;
+                if (data.triggeredPrayerPreAlerts) triggeredPrayerPreAlerts = data.triggeredPrayerPreAlerts;
+                if (data.triggeredPrayerFollowups) triggeredPrayerFollowups = data.triggeredPrayerFollowups;
                 if (Array.isArray(data.chatMessages) && data.chatMessages.length) chatMessages = data.chatMessages;
                 if (data.workoutDoneMap) {
                     workoutExercises.forEach(ex => {
@@ -909,6 +797,7 @@
         function switchTab(tab) {
             currentTab = tab;
             activeSectionDetail = null;
+            homeBackArmed = false;
 
             document.querySelectorAll('.nav-btn').forEach(btn => {
                 btn.classList.remove('text-indigo-400');
@@ -926,14 +815,52 @@
 
         function openSectionDetail(sectionId) {
             activeSectionDetail = sectionId;
+            homeBackArmed = false;
             updateHeader();
             renderCurrentView();
         }
 
-        function exitSectionDetail() {
-            activeSectionDetail = null;
-            updateHeader();
-            renderCurrentView();
+        function handleBackNavigation() {
+            const openModals = document.querySelectorAll('[id$="-modal"]:not(.hidden)');
+            if (openModals.length > 0) {
+                const lastModal = openModals[openModals.length - 1];
+                closeModal(lastModal.id);
+                return;
+            }
+
+            if (activeSectionDetail !== null || currentTab !== 'today') {
+                switchTab('today');
+                return;
+            }
+
+            if (!homeBackArmed) {
+                homeBackArmed = true;
+                showToast('أنت في الصفحة الرئيسية — اضغط رجوع مرة أخرى للخروج.');
+                setTimeout(() => { homeBackArmed = false; }, 3500);
+            } else {
+                openModal('exit-confirm-modal');
+            }
+        }
+
+        function confirmExitApp(agreed) {
+            closeModal('exit-confirm-modal');
+            homeBackArmed = false;
+            if (agreed) {
+                try { window.close(); } catch (_) {}
+                showToast('تم تأكيد الخروج من التطبيق.');
+            }
+        }
+
+        function setupBrowserBackHandler() {
+            try {
+                if (window.history && typeof window.history.pushState === 'function') {
+                    window.history.pushState({ mosaediApp: true }, '', window.location.href);
+                    window.addEventListener('popstate', function () {
+                        try { window.history.pushState({ mosaediApp: true }, '', window.location.href); } catch (_) {}
+                        handleBackNavigation();
+                    });
+                }
+            } catch (_) {}
         }
 
         function updateHeader() {
@@ -958,26 +885,18 @@
         }
 
         function renderCurrentView() {
-            try {
-                const main = document.getElementById('main-content');
-                main.innerHTML = '';
+            const main = document.getElementById('main-content');
+            main.innerHTML = '';
 
-                if (activeSectionDetail) {
-                    renderSectionDetailView(main, activeSectionDetail);
-                    return;
-                }
-
-                if (currentTab === 'today') renderTodayView(main);
-                else if (currentTab === 'sections') renderSectionsView(main);
-                else if (currentTab === 'ai') renderAIView(main);
-                else if (currentTab === 'stats') renderStatsView(main);
-            } catch (err) {
-                console.error('Render error:', err);
-                const main = document.getElementById('main-content');
-                if (main) {
-                    main.innerHTML = `<div class="p-4 rounded-2xl bg-slate-900 border border-rose-500/40 text-xs text-rose-300">حدث خطأ أثناء عرض المحتوى: ${err.message}</div>`;
-                }
+            if (activeSectionDetail) {
+                renderSectionDetailView(main, activeSectionDetail);
+                return;
             }
+
+            if (currentTab === 'today') renderTodayView(main);
+            else if (currentTab === 'sections') renderSectionsView(main);
+            else if (currentTab === 'ai') renderAIView(main);
+            else if (currentTab === 'stats') renderStatsView(main);
         }
 
         function renderTodayView(container) {
@@ -1008,7 +927,7 @@
                 <div class="bg-slate-900 border border-emerald-500/20 rounded-2xl p-3.5 animate-slide-up">
                     <div class="flex justify-between items-center mb-2.5">
                         <span class="text-xs font-bold text-slate-200">مواقيت الصلاة اليوم</span>
-                        <button onclick="openSectionDetail('prayer')" class="text-[11px] text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-lg font-semibold">الأذكار والتسبيح</button>
+                        <button onclick="openSectionDetail('prayer')" class="text-[11px] text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-lg font-semibold">الأذكار وسجل الصلاة</button>
                     </div>
                     <div class="grid grid-cols-5 gap-1.5 text-center">
                         ${prayerTimes.map(p => `
@@ -1047,16 +966,13 @@
                         <p class="text-sm text-slate-400">لا توجد مهام في هذا القسم حالياً</p>
                         <button onclick="openAddTaskModal()" class="mt-3 text-xs text-indigo-400 font-bold">+ أضف مهمة جديدة</button>
                    </div>`
-                : `<div class="space-y-2.5">
-                    ${filteredTasks.map(task => renderTaskCard(task)).join('')}
-                   </div>`;
+                : `<div class="space-y-2.5">${filteredTasks.map(task => renderTaskCard(task)).join('')}</div>`;
 
             container.innerHTML = summaryCard + prayerStrip + filterPills + tasksListHTML;
         }
 
         function renderTaskCard(task) {
             const cat = categories.find(c => c.id === task.category) || categories[0];
-
             return `
                 <div class="bg-slate-900 border ${task.completed ? 'border-slate-800 opacity-70' : 'border-slate-800'} rounded-2xl p-3.5 flex items-center gap-3 animate-slide-up">
                     <label class="relative flex items-center cursor-pointer shrink-0">
@@ -1067,17 +983,15 @@
                             </svg>
                         </div>
                     </label>
-
                     <div class="flex-1 min-w-0">
                         <p class="text-sm font-bold text-slate-100 ${task.completed ? 'line-through text-slate-500' : ''}">${task.title}</p>
                         <div class="flex items-center gap-2 mt-1.5 flex-wrap">
                             <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-bold bg-slate-950 ${cat.textClass} border border-slate-800">
                                 ${cat.name}
                             </span>
-                            <span class="text-[11px] text-slate-400">${task.time}</span>
+                            <span class="text-[11px] text-slate-400 font-mono">${task.date ? task.date + ' • ' : ''}${task.time}</span>
                         </div>
                     </div>
-
                     <div class="flex items-center gap-1.5 shrink-0">
                         ${!task.completed ? `
                             <button onclick="openPomodoro('${task.title.replace(/'/g, "\\'")}')" title="ابدأ مؤقت التركيز" class="w-8 h-8 rounded-xl bg-slate-950 border border-slate-800 text-slate-400 hover:text-indigo-400 flex items-center justify-center">
@@ -1107,14 +1021,12 @@
                 if (cat.id === 'finance') {
                     const totals = getFinanceTotals();
                     html += `
-                        <div onclick="openSectionDetail('finance')" class="cursor-pointer bg-slate-900 border ${cat.borderClass} rounded-3xl p-4 animate-slide-up">
-                            <div class="flex justify-between items-start">
-                                <div>
-                                    <h3 class="text-base font-extrabold text-white">${cat.name}</h3>
-                                    <p class="text-xs text-slate-400 mt-0.5">الرصيد المتاح: <strong class="text-white font-mono">${totals.balance.toLocaleString()} ج.م</strong></p>
-                                </div>
-                                <span class="text-xs text-teal-400 font-bold">فتح</span>
+                        <div onclick="openSectionDetail('finance')" class="cursor-pointer bg-slate-900 border ${cat.borderClass} rounded-3xl p-4 animate-slide-up flex justify-between items-center">
+                            <div>
+                                <h3 class="text-base font-extrabold text-white">${cat.name}</h3>
+                                <p class="text-xs text-slate-400 mt-0.5">الرصيد المتاح: <strong class="text-white font-mono">${totals.balance.toLocaleString()} ج.م</strong></p>
                             </div>
+                            <span class="text-xs text-teal-400 font-bold">فتح</span>
                         </div>
                     `;
                     return;
@@ -1122,14 +1034,12 @@
 
                 if (cat.id === 'writing') {
                     html += `
-                        <div onclick="openSectionDetail('writing')" class="cursor-pointer bg-slate-900 border ${cat.borderClass} rounded-3xl p-4 animate-slide-up">
-                            <div class="flex justify-between items-start">
-                                <div>
-                                    <h3 class="text-base font-extrabold text-white">${cat.name}</h3>
-                                    <p class="text-xs text-slate-400 mt-0.5">الكتابة: ${writingStats.wordsToday}/${writingStats.dailyGoal} كلمة • القراءة: ${readingBooks.length} كتب</p>
-                                </div>
-                                <span class="text-xs text-indigo-400 font-bold">فتح</span>
+                        <div onclick="openSectionDetail('writing')" class="cursor-pointer bg-slate-900 border ${cat.borderClass} rounded-3xl p-4 animate-slide-up flex justify-between items-center">
+                            <div>
+                                <h3 class="text-base font-extrabold text-white">${cat.name}</h3>
+                                <p class="text-xs text-slate-400 mt-0.5">الكتابة: ${writingStats.wordsToday}/${writingStats.dailyGoal} كلمة • القراءة: ${readingBooks.length} كتب</p>
                             </div>
+                            <span class="text-xs text-indigo-400 font-bold">فتح</span>
                         </div>
                     `;
                     return;
@@ -1140,14 +1050,12 @@
                     const exTotal = workoutExercises.length;
                     const exPct = exTotal ? Math.round((exDone / exTotal) * 100) : 0;
                     html += `
-                        <div onclick="openSectionDetail('sports')" class="cursor-pointer bg-slate-900 border ${cat.borderClass} rounded-3xl p-4 animate-slide-up">
-                            <div class="flex justify-between items-start">
-                                <div>
-                                    <h3 class="text-base font-extrabold text-white">${cat.name}</h3>
-                                    <p class="text-xs text-slate-400 mt-0.5">أنجزت ${exDone} من ${exTotal} تمارين رياضية</p>
-                                </div>
-                                <span class="text-sm font-extrabold ${cat.textClass}">${exPct}%</span>
+                        <div onclick="openSectionDetail('sports')" class="cursor-pointer bg-slate-900 border ${cat.borderClass} rounded-3xl p-4 animate-slide-up flex justify-between items-center">
+                            <div>
+                                <h3 class="text-base font-extrabold text-white">${cat.name}</h3>
+                                <p class="text-xs text-slate-400 mt-0.5">أنجزت ${exDone} من ${exTotal} تمارين رياضية</p>
                             </div>
+                            <span class="text-sm font-extrabold ${cat.textClass}">${exPct}%</span>
                         </div>
                     `;
                     return;
@@ -1159,14 +1067,12 @@
                 const pct = total === 0 ? 0 : Math.round((done / total) * 100);
 
                 html += `
-                    <div onclick="openSectionDetail('${cat.id}')" class="cursor-pointer bg-slate-900 border ${cat.borderClass} rounded-3xl p-4 animate-slide-up">
-                        <div class="flex justify-between items-start">
-                            <div>
-                                <h3 class="text-base font-extrabold text-white">${cat.name}</h3>
-                                <p class="text-xs text-slate-400 mt-0.5">${done} مكتملة من أصل ${total} مهام</p>
-                            </div>
-                            <span class="text-sm font-extrabold ${cat.textClass}">${pct}%</span>
+                    <div onclick="openSectionDetail('${cat.id}')" class="cursor-pointer bg-slate-900 border ${cat.borderClass} rounded-3xl p-4 animate-slide-up flex justify-between items-center">
+                        <div>
+                            <h3 class="text-base font-extrabold text-white">${cat.name}</h3>
+                            <p class="text-xs text-slate-400 mt-0.5">${done} مكتملة من أصل ${total} مهام</p>
                         </div>
+                        <span class="text-sm font-extrabold ${cat.textClass}">${pct}%</span>
                     </div>
                 `;
             });
@@ -1202,8 +1108,29 @@
 
         function renderPrayerAdhkarDetail(container) {
             const currentList = adhkarData[adhkarSubTab] || [];
+            const yesCount = prayerHistory.filter(p => p.prayed).length;
+            const noCount = prayerHistory.filter(p => !p.prayed).length;
+
             container.innerHTML = `
                 <div class="space-y-4 animate-slide-up">
+                    <div class="bg-slate-900 border border-emerald-500/30 rounded-3xl p-4 space-y-3">
+                        <div class="flex justify-between items-center">
+                            <div>
+                                <h3 class="text-sm font-extrabold text-white">متابعة وسجل الصلوات</h3>
+                                <p class="text-[11px] text-slate-400">صليت: <strong class="text-emerald-400 font-mono">${yesCount}</strong> • لم أصلِّ: <strong class="text-rose-400 font-mono">${noCount}</strong></p>
+                            </div>
+                            <button onclick="openPrayerLogModal()" class="px-3 py-2 rounded-xl bg-emerald-500/15 border border-emerald-500/35 text-emerald-300 text-xs font-bold">
+                                سجل صلواتي (${prayerHistory.length})
+                            </button>
+                        </div>
+                        <div class="flex items-center justify-between gap-2 pt-2 border-t border-slate-800/80">
+                            <span class="text-xs text-slate-300">تسجيل صلاة الآن:</span>
+                            <button onclick="openPrayerCheckModal('الفرض الحالي')" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold">
+                                صليت ولا لا؟
+                            </button>
+                        </div>
+                    </div>
+
                     <div class="grid grid-cols-3 gap-1.5 p-1 bg-slate-900 border border-slate-800 rounded-2xl">
                         <button onclick="switchAdhkarSubTab('morning')" class="py-2 rounded-xl text-[11px] font-bold ${adhkarSubTab === 'morning' ? 'bg-emerald-600 text-white' : 'text-slate-400'}">أذكار الصباح</button>
                         <button onclick="switchAdhkarSubTab('evening')" class="py-2 rounded-xl text-[11px] font-bold ${adhkarSubTab === 'evening' ? 'bg-emerald-600 text-white' : 'text-slate-400'}">أذكار المساء</button>
@@ -1222,6 +1149,49 @@
                     </div>
                 </div>
             `;
+        }
+
+        function openPrayerCheckModal(prayerName) {
+            pendingPrayerCheckName = prayerName;
+            document.getElementById('prayer-check-title').textContent = `صلاة ${prayerName}`;
+            openModal('prayer-check-modal');
+        }
+
+        function recordPrayerAnswer(prayed) {
+            const prayerName = pendingPrayerCheckName || 'الصلاة';
+            const now = new Date();
+            prayerHistory.unshift({
+                id: 'p_' + Date.now(),
+                prayerName,
+                date: now.toISOString().slice(0, 10),
+                time: now.toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' }),
+                prayed: Boolean(prayed)
+            });
+            pendingPrayerCheckName = null;
+            closeModal('prayer-check-modal');
+            saveStateToStorage();
+            showToast(prayed ? `تم تسجيل إنك صليت (${prayerName}) في سجل صلواتك.` : `تم تسجيل (${prayerName}: لا) في سجل صلواتك.`);
+            if (activeSectionDetail === 'prayer') renderCurrentView();
+        }
+
+        function openPrayerLogModal() {
+            const listEl = document.getElementById('prayer-log-list');
+            if (!prayerHistory.length) {
+                listEl.innerHTML = `<p class="text-center text-xs text-slate-400 py-8">لا توجد صلوات مسجلة بعد.</p>`;
+            } else {
+                listEl.innerHTML = prayerHistory.map(item => `
+                    <div class="bg-slate-950 border border-slate-800 rounded-2xl p-3 flex justify-between items-center">
+                        <div>
+                            <div class="text-xs font-extrabold text-white">صلاة ${item.prayerName}</div>
+                            <div class="text-[10px] text-slate-400 font-mono mt-0.5">${item.date} • ${item.time}</div>
+                        </div>
+                        <span class="px-2.5 py-1 rounded-xl text-xs font-extrabold ${item.prayed ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30' : 'bg-rose-500/20 text-rose-300 border border-rose-500/30'}">
+                            ${item.prayed ? 'نعم' : 'لا'}
+                        </span>
+                    </div>
+                `).join('');
+            }
+            openModal('prayer-log-modal');
         }
 
         function switchAdhkarSubTab(sub) {
@@ -1244,7 +1214,7 @@
                     <div class="bg-slate-900 border border-rose-500/30 rounded-3xl p-4 flex justify-between items-center">
                         <div>
                             <h2 class="text-base font-extrabold text-white">جدول التمارين الرياضية</h2>
-                            <p class="text-xs text-slate-400">اضغط على أي تمرين لعرض الشرح</p>
+                            <p class="text-xs text-slate-400">اضغط على التمرين لعرض الشرح</p>
                         </div>
                         <button onclick="openModal('add-exercise-modal')" class="px-3 py-2 rounded-xl bg-rose-600 text-white text-xs font-bold">+ تمرين</button>
                     </div>
@@ -1332,28 +1302,32 @@
             const totals = getFinanceTotals();
             container.innerHTML = `
                 <div class="space-y-4 animate-slide-up">
-                    <div class="bg-slate-900 border border-teal-500/30 rounded-3xl p-4">
+                    <div class="bg-slate-900 border border-teal-500/30 rounded-3xl p-4 space-y-3">
                         <div class="flex justify-between items-start">
                             <div>
-                                <span class="text-xs text-teal-300">الرصيد الحالي المتاح</span>
-                                <h2 class="text-3xl font-extrabold text-white mt-1 font-mono">${totals.balance.toLocaleString()} ج.م</h2>
+                                <span class="text-xs text-teal-300 font-semibold">الرصيد الحالي المتاح</span>
+                                <h2 class="text-2xl font-extrabold text-white font-mono mt-0.5">${totals.balance.toLocaleString()} <span class="text-xs font-normal text-slate-400">ج.م</span></h2>
                             </div>
-                            <button onclick="openModal('add-finance-modal')" class="px-3 py-2 rounded-xl bg-teal-600 text-white text-xs font-bold">+ عملية</button>
+                            <button onclick="openModal('add-finance-modal')" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold">+ عملية</button>
                         </div>
-                        <div class="grid grid-cols-2 gap-2 mt-3 text-xs">
-                            <div class="text-emerald-400">الدخل: <span class="font-mono font-bold">+${totals.income.toLocaleString()}</span></div>
-                            <div class="text-rose-400 text-left">المصاريف: <span class="font-mono font-bold">-${totals.expense.toLocaleString()}</span></div>
+                        <div class="grid grid-cols-2 gap-2.5 pt-1">
+                            <div class="bg-slate-950 border border-slate-800 rounded-2xl p-2.5">
+                                <span class="text-[11px] text-emerald-400 font-bold">الدخل: +${totals.income.toLocaleString()}</span>
+                            </div>
+                            <div class="bg-slate-950 border border-slate-800 rounded-2xl p-2.5">
+                                <span class="text-[11px] text-rose-400 font-bold">المصاريف: -${totals.expense.toLocaleString()}</span>
+                            </div>
                         </div>
                     </div>
                     <div class="space-y-2">
-                        ${financeTransactions.map(tr => `
+                        ${financeTransactions.map(tx => `
                             <div class="bg-slate-900 border border-slate-800 rounded-2xl p-3 flex justify-between items-center">
                                 <div>
-                                    <h4 class="text-sm font-bold text-white">${tr.title}</h4>
-                                    <span class="text-[10px] text-slate-400">${tr.tag} • ${tr.date}</span>
+                                    <p class="text-xs font-bold text-white">${tx.title}</p>
+                                    <span class="text-[10px] text-slate-400">${tx.tag} • ${tx.date}</span>
                                 </div>
-                                <span class="text-sm font-extrabold font-mono ${tr.type === 'income' ? 'text-emerald-400' : 'text-rose-400'}">
-                                    ${tr.type === 'income' ? '+' : '-'}${tr.amount.toLocaleString()}
+                                <span class="text-xs font-extrabold font-mono ${tx.type === 'income' ? 'text-emerald-400' : 'text-rose-400'}">
+                                    ${tx.type === 'income' ? '+' : '-'}${Number(tx.amount).toLocaleString()}
                                 </span>
                             </div>
                         `).join('')}
@@ -1362,14 +1336,38 @@
             `;
         }
 
+        function updateFinanceTypeUI() {
+            const checked = document.querySelector('input[name="fin-type"]:checked');
+            const selectedType = checked ? checked.value : 'expense';
+            const expPill = document.getElementById('fin-pill-expense');
+            const incPill = document.getElementById('fin-pill-income');
+            if (!expPill || !incPill) return;
+
+            if (selectedType === 'expense') {
+                expPill.className = 'text-center py-2.5 rounded-xl text-xs font-extrabold transition border bg-rose-600/30 border-rose-400 text-rose-200 ring-2 ring-rose-500/50 shadow-md';
+                incPill.className = 'text-center py-2.5 rounded-xl text-xs font-extrabold transition border bg-slate-900 border-slate-800 text-slate-400 opacity-75';
+            } else {
+                incPill.className = 'text-center py-2.5 rounded-xl text-xs font-extrabold transition border bg-emerald-600/30 border-emerald-400 text-emerald-200 ring-2 ring-emerald-500/50 shadow-md';
+                expPill.className = 'text-center py-2.5 rounded-xl text-xs font-extrabold transition border bg-slate-900 border-slate-800 text-slate-400 opacity-75';
+            }
+        }
+
         function handleAddFinanceTransaction(e) {
             e.preventDefault();
             const type = document.querySelector('input[name="fin-type"]:checked').value;
             const amount = parseFloat(document.getElementById('fin-amount-input').value);
             const tag = document.getElementById('fin-tag-select').value;
             const title = document.getElementById('fin-title-input').value.trim();
-            if (!amount || !title) return;
-            financeTransactions.unshift({ id: Date.now(), type, title, amount, tag, date: 'الآن' });
+            if (!title || isNaN(amount) || amount <= 0) return;
+
+            financeTransactions.unshift({
+                id: Date.now(),
+                type,
+                title,
+                amount,
+                tag,
+                date: 'الآن'
+            });
             document.getElementById('fin-amount-input').value = '';
             document.getElementById('fin-title-input').value = '';
             closeModal('add-finance-modal');
@@ -1378,48 +1376,52 @@
         }
 
         function renderWritingReadingDetail(container) {
+            const pct = Math.min(100, Math.round((writingStats.wordsToday / Math.max(1, writingStats.dailyGoal)) * 100));
             container.innerHTML = `
                 <div class="space-y-4 animate-slide-up">
-                    <div class="bg-slate-900 border border-indigo-500/30 rounded-3xl p-4 space-y-2">
-                        <h3 class="text-base font-extrabold text-white">${writingStats.currentProject}</h3>
-                        <p class="text-xs text-slate-300">الكلمات اليوم: <strong class="font-mono">${writingStats.wordsToday} / ${writingStats.dailyGoal}</strong></p>
-                        <button onclick="addWordsCount(100)" class="px-3 py-1.5 rounded-xl bg-indigo-600 text-white text-xs font-bold">+100 كلمة</button>
+                    <div class="grid grid-cols-2 gap-2 p-1 bg-slate-900 border border-slate-800 rounded-2xl">
+                        <button onclick="writingSubTab='writing'; renderCurrentView();" class="py-2 rounded-xl text-xs font-bold ${writingSubTab === 'writing' ? 'bg-indigo-600 text-white' : 'text-slate-400'}">الكتابة (${pct}%)</button>
+                        <button onclick="writingSubTab='reading'; renderCurrentView();" class="py-2 rounded-xl text-xs font-bold ${writingSubTab === 'reading' ? 'bg-indigo-600 text-white' : 'text-slate-400'}">القراءة (${readingBooks.length})</button>
                     </div>
-                    <div class="space-y-2.5">
-                        ${readingBooks.map(book => `
-                            <div class="bg-slate-900 border border-cyan-500/25 rounded-3xl p-4 flex justify-between items-center">
+                    ${writingSubTab === 'writing' ? `
+                        <div class="bg-slate-900 border border-indigo-500/30 rounded-3xl p-4 space-y-3">
+                            <div class="flex justify-between items-center">
                                 <div>
-                                    <h4 class="text-sm font-extrabold text-white">${book.title}</h4>
-                                    <p class="text-xs text-slate-400 font-mono">${book.currentPages} / ${book.totalPages} صفحة</p>
+                                    <span class="text-xs text-indigo-300 font-semibold">${writingStats.currentProject}</span>
+                                    <h3 class="text-xl font-extrabold text-white font-mono mt-0.5">${writingStats.wordsToday} <span class="text-xs font-normal text-slate-400">/ ${writingStats.dailyGoal} كلمة</span></h3>
                                 </div>
-                                <button onclick="addReadPages(${book.id}, 10)" class="px-3 py-1.5 rounded-xl bg-cyan-600 text-white text-xs font-bold">+10 صفحات</button>
+                                <button onclick="openPomodoro('جلسة كتابة مركزة')" class="px-3 py-2 rounded-xl bg-indigo-600 text-white text-xs font-bold">جلسة كتابة</button>
                             </div>
-                        `).join('')}
-                    </div>
+                        </div>
+                    ` : `
+                        <div class="space-y-2.5">
+                            <div class="flex justify-between items-center">
+                                <span class="text-xs text-slate-400">قائمة الكتب</span>
+                                <button onclick="openModal('add-book-modal')" class="px-3 py-1.5 rounded-xl bg-indigo-600 text-white text-xs font-bold">+ كتاب</button>
+                            </div>
+                            ${readingBooks.map(book => {
+                                const bPct = Math.min(100, Math.round((book.currentPages / Math.max(1, book.totalPages)) * 100));
+                                return `
+                                    <div class="bg-slate-900 border border-slate-800 rounded-2xl p-3.5">
+                                        <div class="flex justify-between items-center">
+                                            <h4 class="text-xs font-bold text-white">${book.title}</h4>
+                                            <span class="text-xs font-extrabold text-indigo-400 font-mono">${bPct}%</span>
+                                        </div>
+                                        <p class="text-[11px] text-slate-400 font-mono mt-1">${book.currentPages} / ${book.totalPages} صفحة</p>
+                                    </div>
+                                `;
+                            }).join('')}
+                        </div>
+                    `}
                 </div>
             `;
-        }
-
-        function addWordsCount(count) {
-            writingStats.wordsToday += count;
-            saveStateToStorage();
-            renderCurrentView();
-        }
-
-        function addReadPages(bookId, pages) {
-            const book = readingBooks.find(b => b.id === bookId);
-            if (book) {
-                book.currentPages = Math.min(book.totalPages, book.currentPages + pages);
-                saveStateToStorage();
-                renderCurrentView();
-            }
         }
 
         function handleAddBook(e) {
             e.preventDefault();
             const title = document.getElementById('book-title-input').value.trim();
-            const totalPages = parseInt(document.getElementById('book-total-input').value) || 200;
-            const currentPages = parseInt(document.getElementById('book-current-input').value) || 0;
+            const totalPages = parseInt(document.getElementById('book-total-input').value, 10) || 200;
+            const currentPages = parseInt(document.getElementById('book-current-input').value, 10) || 0;
             if (!title) return;
             readingBooks.unshift({ id: Date.now(), title, currentPages, totalPages });
             document.getElementById('book-title-input').value = '';
@@ -1442,7 +1444,7 @@
                         `).join('')}
                     </div>
                     <form onsubmit="handleChatSubmit(event)" class="flex items-center gap-2 pt-2 border-t border-slate-800">
-                        <input type="text" id="ai-input" placeholder="اكتب مهمة أو مصروف..." class="flex-1 bg-slate-900 border border-slate-700 rounded-2xl px-4 py-3 text-sm text-white">
+                        <input type="text" id="ai-input" placeholder="اكتب مهمة جديدة..." class="flex-1 bg-slate-900 border border-slate-700 rounded-2xl px-4 py-3 text-sm text-white">
                         <button type="submit" class="px-4 py-3 rounded-2xl bg-indigo-600 text-white text-sm font-bold">إرسال</button>
                     </form>
                 </div>
@@ -1457,7 +1459,7 @@
             input.value = '';
             const nowTime = new Date().toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' });
             chatMessages.push({ sender: 'user', text, time: nowTime });
-            tasks.unshift({ id: Date.now(), title: text, category: 'work', time: 'الآن', priority: 'medium', completed: false });
+            tasks.unshift({ id: Date.now(), title: text, category: 'work', date: todayISO, time: nowTime, priority: 'medium', completed: false, notifiedPre: false });
             chatMessages.push({ sender: 'ai', text: `تمت إضافة "${text}" إلى جدول مهامك.`, time: nowTime });
             saveStateToStorage();
             renderCurrentView();
@@ -1467,6 +1469,7 @@
             const total = tasks.length;
             const completed = tasks.filter(t => t.completed).length;
             const totals = getFinanceTotals();
+            const prayedCount = prayerHistory.filter(p => p.prayed).length;
             container.innerHTML = `
                 <div class="grid grid-cols-2 gap-3 animate-slide-up">
                     <div class="bg-slate-900 border border-slate-800 rounded-3xl p-4 text-center">
@@ -1476,6 +1479,13 @@
                     <div class="bg-slate-900 border border-slate-800 rounded-3xl p-4 text-center">
                         <div class="text-xl font-extrabold text-white font-mono">${totals.balance.toLocaleString()}</div>
                         <div class="text-xs text-slate-400 mt-1">الرصيد (ج.م)</div>
+                    </div>
+                    <div onclick="openPrayerLogModal()" class="cursor-pointer col-span-2 bg-slate-900 border border-emerald-500/30 rounded-3xl p-4 flex justify-between items-center">
+                        <div>
+                            <div class="text-sm font-extrabold text-white">سجل الصلوات المسجلة</div>
+                            <div class="text-xs text-slate-400 mt-0.5">صليت: ${prayedCount} من أصل ${prayerHistory.length} سجلات</div>
+                        </div>
+                        <span class="text-xs font-bold text-emerald-400">عرض السجل</span>
                     </div>
                 </div>
             `;
@@ -1505,7 +1515,33 @@
             const select = document.getElementById('task-category-select');
             select.innerHTML = categories.filter(c => c.id !== 'finance').map(c => `<option value="${c.id}" ${c.id === defaultCat ? 'selected' : ''}>${c.name}</option>`).join('');
             select.dataset.subType = defaultSub;
+
+            const dateInput = document.getElementById('task-date-input');
+            if (dateInput && !dateInput.value) {
+                dateInput.value = new Date().toISOString().slice(0, 10);
+            }
+
+            requestSystemNotificationPermissionSilently();
             openModal('add-task-modal');
+        }
+
+        function formatArabicTime12h(hour24, minute) {
+            const period = hour24 >= 12 ? 'م' : 'ص';
+            let h12 = hour24 % 12;
+            if (h12 === 0) h12 = 12;
+            return `${String(h12).padStart(2, '0')}:${String(minute).padStart(2, '0')} ${period}`;
+        }
+
+        function parseArabicTimeToMinutes(timeStr) {
+            if (!timeStr || typeof timeStr !== 'string') return null;
+            const match = timeStr.trim().match(/^(\d{1,2}):(\d{2})\s*(ص|م)$/i);
+            if (!match) return null;
+            let hour = parseInt(match[1], 10);
+            const minute = parseInt(match[2], 10);
+            const period = match[3];
+            if (period === 'م' && hour < 12) hour += 12;
+            if (period === 'ص' && hour === 12) hour = 0;
+            return hour * 60 + minute;
         }
 
         function handleManualAddTask(e) {
@@ -1513,21 +1549,32 @@
             const title = document.getElementById('task-title-input').value.trim();
             const select = document.getElementById('task-category-select');
             const category = select.value;
-            const time = document.getElementById('task-time-input').value.trim() || '08:00 م';
+            const dateVal = document.getElementById('task-date-input').value || new Date().toISOString().slice(0, 10);
+            const hour12 = parseInt(document.getElementById('task-hour-select').value, 10);
+            const minute = parseInt(document.getElementById('task-minute-select').value, 10);
+            const period = document.getElementById('task-period-select').value;
+
+            let hour24 = hour12 % 12;
+            if (period === 'م') hour24 += 12;
+            const formattedTime = formatArabicTime12h(hour24, minute);
+
             if (!title) return;
             tasks.unshift({
                 id: Date.now(),
                 title,
                 category,
                 subType: category === 'writing' ? (select.dataset.subType || 'writing') : null,
-                time,
+                date: dateVal,
+                time: formattedTime,
                 priority: 'medium',
-                completed: false
+                completed: false,
+                notifiedPre: false
             });
             document.getElementById('task-title-input').value = '';
             closeModal('add-task-modal');
             saveStateToStorage();
             renderCurrentView();
+            showToast(`تم حفظ المهمة ليوم ${dateVal} الساعة ${formattedTime} وضبط التنبيه قبل الموعد بـ 5 دقائق.`);
         }
 
         function handleAddSection(e) {
@@ -1551,10 +1598,30 @@
 
         function openModal(id) {
             document.getElementById(id).classList.remove('hidden');
+            if (id === 'add-finance-modal') {
+                updateFinanceTypeUI();
+            }
         }
 
         function closeModal(id) {
             document.getElementById(id).classList.add('hidden');
+        }
+
+        function requestSystemNotificationPermissionSilently() {
+            try {
+                if ('Notification' in window && Notification.permission === 'default') {
+                    Notification.requestPermission().catch(() => {});
+                }
+            } catch (_) {}
+        }
+
+        function sendSystemOrBannerNotification(title, body) {
+            showToast(`${title} — ${body}`);
+            try {
+                if ('Notification' in window && Notification.permission === 'granted') {
+                    new Notification(title, { body });
+                }
+            } catch (_) {}
         }
 
         function showToast(message) {
@@ -1568,7 +1635,67 @@
         }
 
         function requestSystemNotificationsAndNotify() {
-            showToast('تنبيهات المساعد الذكي مفعّلة وجاهزة.');
+            try {
+                if ('Notification' in window && Notification.permission === 'default') {
+                    Notification.requestPermission().then(() => {
+                        sendSystemOrBannerNotification('تنبيهات المساعد الذكي', 'تم تفعيل التنبيهات للمهام ومواقيت الصلاة.');
+                    }).catch(() => {
+                        showToast('تنبيهات المساعد الذكي مفعّلة وجاهزة.');
+                    });
+                } else {
+                    sendSystemOrBannerNotification('تنبيهات المساعد الذكي', 'تنبيهات المهام ومواقيت الصلاة مفعّلة.');
+                }
+            } catch (_) {
+                showToast('تنبيهات المساعد الذكي مفعّلة وجاهزة.');
+            }
+        }
+
+        function runScheduleAlertsMonitor() {
+            try {
+                const now = new Date();
+                const nowMinutes = now.getHours() * 60 + now.getMinutes();
+                const todayStr = now.toISOString().slice(0, 10);
+                let stateChanged = false;
+
+                tasks.forEach(task => {
+                    if (task.completed) return;
+                    if (task.date && task.date !== todayStr) return;
+                    const taskMins = parseArabicTimeToMinutes(task.time);
+                    if (taskMins === null) return;
+
+                    if (!task.notifiedPre && nowMinutes >= taskMins - 5 && nowMinutes < taskMins) {
+                        task.notifiedPre = true;
+                        stateChanged = true;
+                        sendSystemOrBannerNotification('تذكير بقرب موعد مهمة', `"${task.title}" تبدأ خلال 5 دقائق (${task.time}).`);
+                    }
+                });
+
+                prayerTimes.forEach(p => {
+                    const pMins = parseArabicTimeToMinutes(p.time);
+                    if (pMins === null) return;
+                    const preKey = `${todayStr}_${p.name}_pre5`;
+                    const afterKey = `${todayStr}_${p.name}_after15`;
+
+                    if (!triggeredPrayerPreAlerts[preKey] && nowMinutes >= pMins - 5 && nowMinutes < pMins) {
+                        triggeredPrayerPreAlerts[preKey] = true;
+                        stateChanged = true;
+                        sendSystemOrBannerNotification(`اقترب موعد صلاة ${p.name}`, `باقي 5 دقائق على أذان ${p.name} (${p.time}).`);
+                    }
+
+                    if (!triggeredPrayerFollowups[afterKey] && nowMinutes >= pMins + 15) {
+                        triggeredPrayerFollowups[afterKey] = true;
+                        stateChanged = true;
+                        sendSystemOrBannerNotification(`صلاة ${p.name}`, 'صليت ولا لا؟');
+                        if (document.getElementById('prayer-check-modal').classList.contains('hidden')) {
+                            openPrayerCheckModal(p.name);
+                        }
+                    }
+                });
+
+                if (stateChanged) {
+                    saveStateToStorage();
+                }
+            } catch (_) {}
         }
 
         let pomoDuration = 25 * 60;
@@ -1633,7 +1760,10 @@
 
         function bootApp() {
             loadStateFromStorage();
+            setupBrowserBackHandler();
             switchTab('today');
+            runScheduleAlertsMonitor();
+            setInterval(runScheduleAlertsMonitor, 30000);
         }
 
         if (document.readyState === 'loading') {
