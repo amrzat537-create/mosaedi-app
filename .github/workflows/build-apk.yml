@@ -1,10 +1,10 @@
   - name: Set up Java (JDK 17)
     uses: actions/setup-java@v4
     with:
-      distribution: 'temurin'
+      distribution: temurin
       java-version: '17'
 
-  - name: Prepare Web Assets & Capacitor Project
+  - name: Prepare Web Assets and Capacitor Project
     run: |
       set -e
       mkdir -p android-wrapper/www
@@ -13,7 +13,7 @@
       elif [ -f "Index.html" ]; then
         cp Index.html android-wrapper/www/index.html
       else
-        echo "Error: index.html or Index.html not found in repository root!"
+        echo "Error: index.html or Index.html not found in repository root"
         ls -la
         exit 1
       fi
@@ -21,41 +21,30 @@
       cd android-wrapper
       npm init -y
       npm install @capacitor/core @capacitor/cli @capacitor/android
-      npx cap init "Mosaedi" "com.mosaedi.assistant" --web-dir www
+      npx cap init Mosaedi com.mosaedi.assistant --web-dir www
       npx cap add android
 
-  - name: Configure Arabic App Name & Notification Permissions
+  - name: Configure App Name and Permissions
     run: |
       set -e
-      cat << 'EOF' > android-wrapper/configure.mjs
-      import fs from 'fs';
-
-      const stringsPath = 'android-wrapper/android/app/src/main/res/values/strings.xml';
-      if (fs.existsSync(stringsPath)) {
-        let s = fs.readFileSync(stringsPath, 'utf8');
-        s = s.replace(/<string name="app_name">.*?<\/string>/g, '<string name="app_name">مساعدي</string>');
-        s = s.replace(/<string name="title_activity_main">.*?<\/string>/g, '<string name="title_activity_main">مساعدي</string>');
-        fs.writeFileSync(stringsPath, s, 'utf8');
+      node -e '
+      const fs = require("fs");
+      const sPath = "android/app/src/main/res/values/strings.xml";
+      if (fs.existsSync(sPath)) {
+        let s = fs.readFileSync(sPath, "utf8");
+        s = s.replace(/<string name="app_name">.*?<\/string>/g, "<string name=\"app_name\">مساعدي</string>");
+        fs.writeFileSync(sPath, s, "utf8");
       }
-
-      const manifestPath = 'android-wrapper/android/app/src/main/AndroidManifest.xml';
-      if (fs.existsSync(manifestPath)) {
-        let m = fs.readFileSync(manifestPath, 'utf8');
-        const perms = [
-          '<uses-permission android:name="android.permission.POST_NOTIFICATIONS" />',
-          '<uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />',
-          '<uses-permission android:name="android.permission.USE_EXACT_ALARM" />',
-          '<uses-permission android:name="android.permission.WAKE_LOCK" />',
-          '<uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />',
-          '<uses-permission android:name="android.permission.VIBRATE" />'
-        ].join('\n    ');
-        if (!m.includes('POST_NOTIFICATIONS') && m.includes('<application')) {
-          m = m.replace('<application', perms + '\n    <application');
+      const mPath = "android/app/src/main/AndroidManifest.xml";
+      if (fs.existsSync(mPath)) {
+        let m = fs.readFileSync(mPath, "utf8");
+        const perms = "<uses-permission android:name=\"android.permission.POST_NOTIFICATIONS\" />\n    <uses-permission android:name=\"android.permission.VIBRATE\" />\n    <uses-permission android:name=\"android.permission.WAKE_LOCK\" />\n    ";
+        if (!m.includes("POST_NOTIFICATIONS") && m.includes("<application")) {
+          m = m.replace("<application", perms + "<application");
         }
-        fs.writeFileSync(manifestPath, m, 'utf8');
+        fs.writeFileSync(mPath, m, "utf8");
       }
-      EOF
-      node android-wrapper/configure.mjs
+      '
 
   - name: Build Debug APK with Gradle
     run: |
