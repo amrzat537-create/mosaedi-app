@@ -730,13 +730,16 @@
             { id: 5, title: 'قراءة 20 صفحة من كتاب العادات الذرية', category: 'writing', subType: 'reading', date: todayISO, time: '09:30 م', priority: 'low', completed: false, notifiedPre: false }
         ];
 
-        const prayerTimes = [
+        let prayerTimes = [
             { name: 'الفجر', time: '05:06 ص', passed: true, next: false },
             { name: 'الظهر', time: '11:48 ص', passed: true, next: false },
             { name: 'العصر', time: '02:39 م', passed: true, next: false },
             { name: 'المغرب', time: '04:56 م', passed: false, next: true },
             { name: 'العشاء', time: '06:16 م', passed: false, next: false }
         ];
+        let prayerNotificationSchedule = [];
+        let prayerLocation = null;
+        let prayerLocationLabel = 'لم يتم تحديد الموقع';
 
         let prayerHistory = [
             { id: 'p_init_1', prayerName: 'الفجر', date: todayISO, time: '05:21 ص', prayed: true },
@@ -846,6 +849,14 @@
             renderCurrentView();
         }
 
+        // Return from any section detail to its parent tab without throwing a ReferenceError.
+        function exitSectionDetail() {
+            activeSectionDetail = null;
+            homeBackArmed = false;
+            updateHeader();
+            renderCurrentView();
+        }
+
         function handleBackNavigation() {
             const openModals = document.querySelectorAll('[id$="-modal"]:not(.hidden)');
             if (openModals.length > 0) {
@@ -903,7 +914,10 @@
                     if (!window.__mosaediAppStateBound) {
                         window.__mosaediAppStateBound = true;
                         appPlugin.addListener('appStateChange', ({ isActive }) => {
-                            if (isActive) scheduleNativeNotifications();
+                            if (isActive) {
+                                if (prayerLocation) refreshPrayerTimesFromLocation(false, true);
+                                else scheduleNativeNotifications();
+                            }
                         });
                     }
                 } catch (err) {
@@ -981,7 +995,10 @@
                 <div class="bg-slate-900 border border-emerald-500/20 rounded-2xl p-3.5 animate-slide-up">
                     <div class="flex justify-between items-center mb-2.5">
                         <span class="text-xs font-bold text-slate-200">مواقيت الصلاة اليوم</span>
-                        <button onclick="openSectionDetail('prayer')" class="text-[11px] text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-lg font-semibold">الأذكار وسجل الصلاة</button>
+                        <div class="flex items-center gap-2">
+                            <button onclick="refreshPrayerTimesFromLocation(true)" class="text-[10px] text-sky-300 bg-sky-500/10 px-2 py-1 rounded-lg font-semibold">تحديث موقعي</button>
+                            <button onclick="openSectionDetail('prayer')" class="text-[11px] text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-lg font-semibold">الأذكار وسجل الصلاة</button>
+                        </div>
                     </div>
                     <div class="grid grid-cols-5 gap-1.5 text-center">
                         ${prayerTimes.map(p => `
@@ -1206,6 +1223,13 @@
                         </div>
                     </div>
 
+                    <div class="bg-slate-900 border border-sky-500/20 rounded-2xl p-3 flex items-center justify-between gap-3">
+                        <div class="min-w-0">
+                            <p class="text-xs font-bold text-slate-200">مواقيت الصلاة حسب موقعك</p>
+                            <p class="text-[10px] text-slate-400 mt-1 truncate" id="prayer-location-label">${prayerLocationLabel}</p>
+                        </div>
+                        <button onclick="refreshPrayerTimesFromLocation(true)" class="shrink-0 px-3 py-2 rounded-xl bg-sky-600 text-white text-[11px] font-bold">تحديد موقعي</button>
+                    </div>
                     <div class="grid grid-cols-3 gap-1.5 p-1 bg-slate-900 border border-slate-800 rounded-2xl">
                         <button onclick="switchAdhkarSubTab('morning')" class="py-2 rounded-xl text-[11px] font-bold ${adhkarSubTab === 'morning' ? 'bg-emerald-600 text-white' : 'text-slate-400'}">أذكار الصباح</button>
                         <button onclick="switchAdhkarSubTab('evening')" class="py-2 rounded-xl text-[11px] font-bold ${adhkarSubTab === 'evening' ? 'bg-emerald-600 text-white' : 'text-slate-400'}">أذكار المساء</button>
@@ -1764,6 +1788,134 @@ ${pending.slice(0, 12).map((t, i) => `${i + 1}. ${t.title} — ${t.time}`).join(
             document.getElementById(id).classList.add('hidden');
         }
 
+        const PRAYER_LOCATION_KEY = 'mosaedi_prayer_location_v1';
+
+        function formatPrayerApiTime(value) {
+            const match = String(value || '').match(/^(\d{1,2}):(\d{2})/);
+            if (!match) return null;
+            return formatArabicTime12h(Number(match[1]), Number(match[2]));
+        }
+
+        function localDateKey(date) {
+            const y = date.getFullYear();
+            const m = String(date.getMonth() + 1).padStart(2, '0');
+            const d = String(date.getDate()).padStart(2, '0');
+            return `${y}-${m}-${d}`;
+        }
+
+        function apiDateString(date) {
+            return `${String(date.getDate()).padStart(2, '0')}-${String(date.getMonth() + 1).padStart(2, '0')}-${date.getFullYear()}`;
+        }
+
+        async function getDeviceCoordinates() {
+            const geo = window.Capacitor?.Plugins?.Geolocation;
+            if (geo) {
+                try {
+                    const permission = await geo.checkPermissions();
+                    if (permission.location !== 'granted' && permission.coarseLocation !== 'granted') {
+                        const requested = await geo.requestPermissions();
+                        if (requested.location !== 'granted' && requested.coarseLocation !== 'granted') {
+                            throw new Error('لم يتم السماح بالوصول إلى الموقع.');
+                        }
+                    }
+                    const position = await geo.getCurrentPosition({ enableHighAccuracy: false, timeout: 15000, maximumAge: 300000 });
+                    return { latitude: position.coords.latitude, longitude: position.coords.longitude };
+                } catch (err) {
+                    console.warn('Capacitor geolocation failed:', err);
+                    throw err;
+                }
+            }
+            if (!navigator.geolocation) throw new Error('خدمة تحديد الموقع غير متاحة على هذا الجهاز.');
+            return await new Promise((resolve, reject) => navigator.geolocation.getCurrentPosition(
+                position => resolve({ latitude: position.coords.latitude, longitude: position.coords.longitude }),
+                error => reject(new Error(error.message || 'تعذر تحديد الموقع.')),
+                { enableHighAccuracy: false, timeout: 15000, maximumAge: 300000 }
+            ));
+        }
+
+        async function fetchPrayerDay(date, coords) {
+            const url = `https://api.aladhan.com/v1/timings/${apiDateString(date)}?latitude=${encodeURIComponent(coords.latitude)}&longitude=${encodeURIComponent(coords.longitude)}&method=5`;
+            const response = await fetch(url, { cache: 'no-store' });
+            if (!response.ok) throw new Error(`تعذر جلب مواقيت الصلاة (${response.status}).`);
+            const json = await response.json();
+            if (json.code !== 200 || !json.data?.timings) throw new Error('استجابة مواقيت الصلاة غير مكتملة.');
+            const t = json.data.timings;
+            const entries = [
+                ['الفجر', t.Fajr], ['الظهر', t.Dhuhr], ['العصر', t.Asr],
+                ['المغرب', t.Maghrib], ['العشاء', t.Isha]
+            ].map(([name, raw]) => ({ name, time: formatPrayerApiTime(raw) }));
+            if (entries.some(item => !item.time)) throw new Error('بعض مواقيت الصلاة غير صالحة.');
+            return { date: localDateKey(date), prayers: entries };
+        }
+
+        function updatePrayerPassedFlags() {
+            const now = new Date();
+            const nowMinutes = now.getHours() * 60 + now.getMinutes();
+            let nextFound = false;
+            prayerTimes = prayerTimes.map(item => {
+                const mins = parseArabicTimeToMinutes(item.time);
+                const passed = mins !== null && mins <= nowMinutes;
+                const next = !passed && !nextFound;
+                if (next) nextFound = true;
+                return { ...item, passed, next };
+            });
+        }
+
+        async function refreshPrayerTimesFromLocation(askForLocation = false, silent = false) {
+            try {
+                let coords = prayerLocation;
+                if (askForLocation || !coords) {
+                    if (!silent) showToast('جارٍ تحديد موقعك وجلب مواقيت الصلاة...');
+                    coords = await getDeviceCoordinates();
+                    prayerLocation = coords;
+                    try { localStorage.setItem(PRAYER_LOCATION_KEY, JSON.stringify(coords)); } catch (_) {}
+                }
+
+                const today = new Date();
+                const tomorrow = new Date(today.getFullYear(), today.getMonth(), today.getDate() + 1);
+                const [todayData, tomorrowData] = await Promise.all([
+                    fetchPrayerDay(today, coords), fetchPrayerDay(tomorrow, coords)
+                ]);
+                prayerTimes = todayData.prayers;
+                prayerNotificationSchedule = [todayData, tomorrowData];
+                updatePrayerPassedFlags();
+                prayerLocationLabel = `تم التحديث حسب إحداثيات جهازك • ${today.toLocaleDateString('ar-EG')}`;
+                saveStateToStorage();
+                renderCurrentView();
+                let permission = await requestSystemNotificationPermissionSilently();
+                if (!permission && !silent) {
+                    const localNotif = getNativeLocalNotificationsPlugin();
+                    if (localNotif) {
+                        const requested = await localNotif.requestPermissions();
+                        permission = requested.display === 'granted';
+                    }
+                }
+                if (permission) await scheduleNativeNotifications();
+                if (!silent) showToast(permission
+                    ? 'تم تحديث مواقيت الصلاة وتفعيل تنبيهات اليوم وغدًا.'
+                    : 'تم تحديث المواقيت. فعّل إذن الإشعارات من زر الجرس لتصلك التنبيهات.');
+                return true;
+            } catch (err) {
+                console.error('Prayer times/location update failed:', err);
+                if (!silent) showToast(err.message || 'تعذر تحديث مواقيت الصلاة. تحقق من الإنترنت وصلاحية الموقع.');
+                return false;
+            }
+        }
+
+        async function loadSavedPrayerLocation() {
+            try {
+                const saved = localStorage.getItem(PRAYER_LOCATION_KEY);
+                if (!saved) return false;
+                const coords = JSON.parse(saved);
+                if (!Number.isFinite(coords.latitude) || !Number.isFinite(coords.longitude)) return false;
+                prayerLocation = coords;
+                return await refreshPrayerTimesFromLocation(false, true);
+            } catch (err) {
+                console.warn('Saved prayer location unavailable:', err);
+                return false;
+            }
+        }
+
         function getNativeLocalNotificationsPlugin() {
             try {
                 return window.Capacitor?.Plugins?.LocalNotifications || null;
@@ -1849,18 +2001,35 @@ ${pending.slice(0, 12).map((t, i) => `${i + 1}. ${t.title} — ${t.time}`).join(
                     }
                 });
 
-                prayerTimes.forEach(p => {
-                    const pMins = parseArabicTimeToMinutes(p.time);
-                    if (pMins === null) return;
-                    const baseDate = new Date(now.getFullYear(), now.getMonth(), now.getDate(), Math.floor(pMins / 60), pMins % 60, 0);
-                    const prePrayer = new Date(baseDate.getTime() - 5 * 60 * 1000);
-                    const postPrayer = new Date(baseDate.getTime() + 15 * 60 * 1000);
-                    if (prePrayer > now && notifId < 49000) {
-                        scheduled.push({ id: notifId++, title: `اقترب موعد صلاة ${p.name}`, body: `باقي 5 دقائق على أذان ${p.name} (${p.time})`, channelId: 'mosaedi_alerts', schedule: { at: prePrayer, allowWhileIdle: true } });
-                    }
-                    if (postPrayer > now && notifId < 49000) {
-                        scheduled.push({ id: notifId++, title: `متابعة صلاة ${p.name}`, body: 'صليت ولا لا؟ افتح مساعدي لتسجيل صلاتك.', channelId: 'mosaedi_alerts', schedule: { at: postPrayer, allowWhileIdle: true } });
-                    }
+                const daysToSchedule = prayerNotificationSchedule.length
+                    ? prayerNotificationSchedule
+                    : [{ date: localDateKey(now), prayers: prayerTimes }];
+                daysToSchedule.forEach((day, dayIndex) => {
+                    const [year, month, dayOfMonth] = day.date.split('-').map(Number);
+                    day.prayers.forEach((p, prayerIndex) => {
+                        const pMins = parseArabicTimeToMinutes(p.time);
+                        if (pMins === null) return;
+                        const prayerDate = new Date(year, month - 1, dayOfMonth, Math.floor(pMins / 60), pMins % 60, 0, 0);
+                        if (prayerDate > now) {
+                            scheduled.push({
+                                id: 20000 + (dayIndex * 10) + prayerIndex,
+                                title: `حان الآن موعد صلاة ${p.name}`,
+                                body: `دخل وقت صلاة ${p.name} حسب موقعك (${p.time}).`,
+                                channelId: 'mosaedi_alerts',
+                                schedule: { at: prayerDate, allowWhileIdle: true }
+                            });
+                            const followup = new Date(prayerDate.getTime() + 15 * 60 * 1000);
+                            if (followup > now) {
+                                scheduled.push({
+                                    id: 21000 + (dayIndex * 10) + prayerIndex,
+                                    title: `تذكير بصلاة ${p.name}`,
+                                    body: 'لا تنسَ الصلاة، ويمكنك تسجيلها من تطبيق مساعدي.',
+                                    channelId: 'mosaedi_alerts',
+                                    schedule: { at: followup, allowWhileIdle: true }
+                                });
+                            }
+                        }
+                    });
                 });
 
                 if (scheduled.length) await localNotif.schedule({ notifications: scheduled });
@@ -1931,8 +2100,23 @@ ${pending.slice(0, 12).map((t, i) => `${i + 1}. ${t.title} — ${t.time}`).join(
                     } catch (exactErr) {
                         console.warn('Exact alarm setting not enabled; Android may deliver reminders approximately:', exactErr);
                     }
+                    if (!prayerLocation) {
+                        try {
+                            const coords = await getDeviceCoordinates();
+                            prayerLocation = coords;
+                            localStorage.setItem(PRAYER_LOCATION_KEY, JSON.stringify(coords));
+                            const today = new Date();
+                            const tomorrow = new Date(today.getFullYear(), today.getMonth(), today.getDate() + 1);
+                            prayerNotificationSchedule = await Promise.all([fetchPrayerDay(today, coords), fetchPrayerDay(tomorrow, coords)]);
+                            prayerTimes = prayerNotificationSchedule[0].prayers;
+                            updatePrayerPassedFlags();
+                            prayerLocationLabel = 'مواقيت محدثة حسب موقع الجهاز';
+                        } catch (locationErr) {
+                            console.warn('Location not available during notification setup:', locationErr);
+                        }
+                    }
                     const scheduled = await scheduleNativeNotifications();
-                    await sendSystemOrBannerNotification('مساعدي', 'تم تفعيل إشعارات التطبيق. ستصلك التذكيرات المجدولة حتى عند إغلاقه.');
+                    await sendSystemOrBannerNotification('مساعدي', 'تم تفعيل الإشعارات. ستصلك تنبيهات المهام ومواقيت الصلاة حتى عند إغلاق التطبيق.');
                     showToast(scheduled ? 'تم تفعيل الإشعارات وجدولة التذكيرات.' : 'تم منح الإذن، لكن لم تكتمل جدولة التذكيرات.');
                     return;
                 } catch (err) {
@@ -2060,8 +2244,10 @@ ${pending.slice(0, 12).map((t, i) => `${i + 1}. ${t.title} — ${t.time}`).join(
                 if (granted) scheduleNativeNotifications();
             });
             switchTab('today');
+            loadSavedPrayerLocation();
             runScheduleAlertsMonitor();
             setInterval(runScheduleAlertsMonitor, 30000);
+            setInterval(() => { if (prayerLocation) refreshPrayerTimesFromLocation(false, true); }, 6 * 60 * 60 * 1000);
         }
 
         if (document.readyState === 'loading') {
