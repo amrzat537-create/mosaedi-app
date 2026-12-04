@@ -1311,9 +1311,15 @@
                             <button onclick="openModal('add-finance-modal')" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold">+ عملية</button>
                         </div>
                         <div class="grid grid-cols-2 gap-2.5 pt-1">
-                            <div class="bg-slate-950 border border-slate-800 rounded-2xl p-2.5">
-                                <span class="text-[11px] text-emerald-400 font-bold">الدخل: +${totals.income.toLocaleString()}</span>
-                            </div>
+                    <button onclick="confirmExitApp(true)" class="py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-extrabold transition">
+                        موافق
+                    </button>
+                    <button onclick="confirmExitApp(false)" class="py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-extrabold transition">
+                        لا
+                    </button>
+                </div>
+            </div>
+        </div>
                             <div class="bg-slate-950 border border-slate-800 rounded-2xl p-2.5">
                                 <span class="text-[11px] text-rose-400 font-bold">المصاريف: -${totals.expense.toLocaleString()}</span>
                             </div>
@@ -1573,41 +1579,159 @@
             document.getElementById('task-title-input').value = '';
             closeModal('add-task-modal');
             saveStateToStorage();
-            renderCurrentView();
-            showToast(`تم حفظ المهمة ليوم ${dateVal} الساعة ${formattedTime} وضبط التنبيه قبل الموعد بـ 5 دقائق.`);
+        function confirmExitApp(agreed) {
+            closeModal('exit-confirm-modal');
+            homeBackArmed = false;
+            if (agreed) {
+                try {
+                    if (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.App) {
+                        window.Capacitor.Plugins.App.exitApp();
+                        return;
+                    }
+                } catch (_) {}
+                try { window.close(); } catch (_) {}
+                showToast('تم تأكيد الخروج من التطبيق.');
+            }
         }
 
-        function handleAddSection(e) {
-            e.preventDefault();
-            const name = document.getElementById('section-name-input').value.trim();
-            if (!name) return;
-            categories.push({
-                id: 'sec_' + Date.now(),
-                name,
-                icon: 'fa-star',
-                color: 'cyan',
-                bgClass: 'bg-cyan-500/10',
-                textClass: 'text-cyan-400',
-                borderClass: 'border-cyan-500/30'
+        function setupBrowserBackHandler() {
+            try {
+                if (window.history && typeof window.history.pushState === 'function') {
+                    window.history.pushState({ mosaediApp: true }, '', window.location.href);
+                    window.addEventListener('popstate', function () {
+                        try { window.history.pushState({ mosaediApp: true }, '', window.location.href); } catch (_) {}
+                        handleBackNavigation();
+                    });
+                }
+            } catch (_) {}
+
+            // Intercept Android hardware back button via Capacitor App plugin
+            try {
+                const registerCapBack = () => {
+                    if (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.App && !window.__capBackBound) {
+                        window.__capBackBound = true;
+                        window.Capacitor.Plugins.App.addListener('backButton', function () {
+                            handleBackNavigation();
+                        });
+                    }
+                };
+                registerCapBack();
+                document.addEventListener('deviceready', registerCapBack);
+                setTimeout(registerCapBack, 1200);
+            } catch (_) {}
+        }
+                const catTasks = tasks.filter(t => t.category === cat.id);
+                const done = catTasks.filter(t => t.completed).length;
+                const total = catTasks.length;
+                const pct = total === 0 ? 0 : Math.round((done / total) * 100);
+                const isCustomSection = String(cat.id).startsWith('sec_');
+
+                html += `
+                    <div onclick="openSectionDetail('${cat.id}')" class="cursor-pointer bg-slate-900 border ${cat.borderClass} rounded-3xl p-4 animate-slide-up flex justify-between items-center gap-2">
+                        <div class="flex-1 min-w-0">
+                            <h3 class="text-base font-extrabold text-white truncate">${cat.name}</h3>
+                            <p class="text-xs text-slate-400 mt-0.5">${done} مكتملة من أصل ${total} مهام</p>
+                        </div>
+                        <div class="flex items-center gap-2 shrink-0">
+                            <span class="text-sm font-extrabold ${cat.textClass}">${pct}%</span>
+                            ${isCustomSection ? `
+                                <button onclick="event.stopPropagation(); deleteCustomSection('${cat.id}')" title="حذف القسم" class="w-8 h-8 rounded-xl bg-slate-950 border border-slate-800 text-rose-400 hover:bg-rose-500/20 flex items-center justify-center">
+                                    <i class="fas fa-trash-can text-xs"></i>
+                                </button>
+                            ` : ''}
+                        </div>
+                    </div>
+                `;
             });
-            document.getElementById('section-name-input').value = '';
-            closeModal('add-section-modal');
+
+            html += `</div>`;
+            container.innerHTML = html;
+        }
+
+        function deleteCustomSection(sectionId) {
+            categories = categories.filter(c => c.id !== sectionId);
+            tasks = tasks.filter(t => t.category !== sectionId);
+            if (selectedSectionFilter === sectionId) selectedSectionFilter = 'all';
+            if (activeSectionDetail === sectionId) activeSectionDetail = null;
+            saveStateToStorage();
+            renderCurrentView();
+            showToast('تم حذف القسم ومهامه بنجاح.');
+        }
+        function handleChatSubmit(e) {
+            e.preventDefault();
+            const input = document.getElementById('ai-input');
+            const text = input.value.trim();
+            if (!text) return;
+            input.value = '';
+            const nowTime = new Date().toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' });
+            chatMessages.push({ sender: 'user', text, time: nowTime });
+
+            let aiReply = '';
+            const amountMatch = text.match(/(\d+(?:\.\d+)?)/);
+            if (amountMatch && (text.includes('صرفت') || text.includes('مصروف') || text.includes('دفعت') || text.includes('اشتريت'))) {
+                const amount = parseFloat(amountMatch[1]);
+                financeTransactions.unshift({ id: Date.now(), type: 'expense', title: text, amount, tag: 'أخرى', date: 'الآن' });
+                aiReply = `تم تسجيل مصروف بقيمة ${amount} ج.م في قسم المالية. رصيدك الحالي: ${getFinanceTotals().balance.toLocaleString()} ج.م.`;
+            } else if (amountMatch && (text.includes('دخل') || text.includes('قبضت') || text.includes('استلمت') || text.includes('راتب'))) {
+                const amount = parseFloat(amountMatch[1]);
+                financeTransactions.unshift({ id: Date.now(), type: 'income', title: text, amount, tag: 'راتب / عمل حر', date: 'الآن' });
+                aiReply = `تم إضافة دخل بقيمة +${amount} ج.م إلى رصيدك. رصيدك الحالي: ${getFinanceTotals().balance.toLocaleString()} ج.م.`;
+            } else if (text.includes('ملخص') || text.includes('تقرير') || text.includes('انجاز')) {
+                const done = tasks.filter(t => t.completed).length;
+                aiReply = `ملخص يومك:\n• المهام المنجزة: ${done} من ${tasks.length}\n• الرصيد المتاح: ${getFinanceTotals().balance.toLocaleString()} ج.م\n• الصلوات المسجلة: ${prayerHistory.filter(p => p.prayed).length}`;
+            } else {
+                let detectedCat = 'work';
+                if (text.includes('صلاة') || text.includes('قرآن') || text.includes('أذكار')) detectedCat = 'prayer';
+                else if (text.includes('تمرين') || text.includes('جيم') || text.includes('جري') || text.includes('رياضة')) detectedCat = 'sports';
+                else if (text.includes('كتاب') || text.includes('قراءة') || text.includes('كتابة')) detectedCat = 'writing';
+
+                const catObj = categories.find(c => c.id === detectedCat) || categories[0];
+                const newTask = { id: Date.now(), title: text, category: detectedCat, date: todayISO, time: nowTime, priority: 'medium', completed: false, notifiedPre: false };
+                tasks.unshift(newTask);
+                scheduleNativeNotifications();
+                aiReply = `تمت إضافة "${text}" إلى قسم (${catObj.name}) وضبط التنبيه.`;
+            }
+
+            chatMessages.push({ sender: 'ai', text: aiReply, time: nowTime });
             saveStateToStorage();
             renderCurrentView();
         }
 
-        function openModal(id) {
-            document.getElementById(id).classList.remove('hidden');
-            if (id === 'add-finance-modal') {
-                updateFinanceTypeUI();
-            }
+        function showToast(message) {
+            const toast = document.getElementById('smart-toast');
+            document.getElementById('task-title-input').value = '';
+            closeModal('add-task-modal');
+            saveStateToStorage();
+            scheduleNativeNotifications();
+            renderCurrentView();
+            showToast(`تم حفظ المهمة ليوم ${dateVal} الساعة ${formattedTime} وضبط التنبيه قبل الموعد بـ 5 دقائق.`);
+        }
+        function getNativeLocalNotificationsPlugin() {
+            try {
+                if (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.LocalNotifications) {
+                    return window.Capacitor.Plugins.LocalNotifications;
+                }
+            } catch (_) {}
+            return null;
         }
 
-        function closeModal(id) {
-            document.getElementById(id).classList.add('hidden');
-        }
+        async function requestSystemNotificationPermissionSilently() {
+            try {
+                const localNotif = getNativeLocalNotificationsPlugin();
+                if (localNotif) {
+                    await localNotif.requestPermissions();
+                    await localNotif.createChannel({
+                        id: 'mosaedi_alerts',
+                        name: 'تنبيهات مساعدي',
+                        description: 'تنبيهات المهام ومواقيت الصلاة',
+                        importance: 5,
+                        visibility: 1,
+                        vibration: true
+                    });
+                    return;
+                }
+            } catch (_) {}
 
-        function requestSystemNotificationPermissionSilently() {
             try {
                 if ('Notification' in window && Notification.permission === 'default') {
                     Notification.requestPermission().catch(() => {});
@@ -1615,8 +1739,100 @@
             } catch (_) {}
         }
 
-        function sendSystemOrBannerNotification(title, body) {
+        async function scheduleNativeNotifications() {
+            try {
+                const localNotif = getNativeLocalNotificationsPlugin();
+                if (!localNotif) return;
+
+                const perm = await localNotif.checkPermissions();
+                if (perm.display !== 'granted') {
+                    const req = await localNotif.requestPermissions();
+                    if (req.display !== 'granted') return;
+                }
+
+                const pending = await localNotif.getPending();
+                if (pending && Array.isArray(pending.notifications) && pending.notifications.length > 0) {
+                    await localNotif.cancel({ notifications: pending.notifications });
+                }
+
+                const now = new Date();
+                const scheduled = [];
+                let notifId = 1000;
+
+                // 1. Schedule task reminders (5 minutes before task time)
+                tasks.forEach(task => {
+                    if (task.completed) return;
+                    const mins = parseArabicTimeToMinutes(task.time);
+                    if (mins === null) return;
+                    const dateParts = (task.date || todayISO).split('-').map(Number);
+                    if (dateParts.length !== 3) return;
+                    const targetDate = new Date(dateParts[0], dateParts[1] - 1, dateParts[2], Math.floor(mins / 60), mins % 60, 0);
+                    const preDate = new Date(targetDate.getTime() - 5 * 60 * 1000);
+                    if (preDate > now) {
+                        scheduled.push({
+                            id: notifId++,
+                            title: 'تذكير بقرب موعد مهمة',
+                            body: `"${task.title}" تبدأ خلال 5 دقائق (${task.time})`,
+                            channelId: 'mosaedi_alerts',
+                            schedule: { at: preDate, allowWhileIdle: true }
+                        });
+                    }
+                });
+
+                // 2. Schedule prayer alerts (5 mins before & 15 mins after each prayer)
+                prayerTimes.forEach(p => {
+                    const pMins = parseArabicTimeToMinutes(p.time);
+                    if (pMins === null) return;
+                    const baseDate = new Date(now.getFullYear(), now.getMonth(), now.getDate(), Math.floor(pMins / 60), pMins % 60, 0);
+                    const prePrayer = new Date(baseDate.getTime() - 5 * 60 * 1000);
+                    const postPrayer = new Date(baseDate.getTime() + 15 * 60 * 1000);
+
+                    if (prePrayer > now) {
+                        scheduled.push({
+                            id: notifId++,
+                            title: `اقترب موعد صلاة ${p.name}`,
+                            body: `باقي 5 دقائق على أذان ${p.name} (${p.time})`,
+                            channelId: 'mosaedi_alerts',
+                            schedule: { at: prePrayer, allowWhileIdle: true }
+                        });
+                    }
+                    if (postPrayer > now) {
+                        scheduled.push({
+                            id: notifId++,
+                            title: `متابعة صلاة ${p.name}`,
+                            body: 'صليت ولا لا؟ افتح التطبيق لتسجيل صلاتك.',
+                            channelId: 'mosaedi_alerts',
+                            schedule: { at: postPrayer, allowWhileIdle: true }
+                        });
+                    }
+                });
+
+                if (scheduled.length > 0) {
+                    await localNotif.schedule({ notifications: scheduled });
+                }
+            } catch (err) {
+                console.warn('Native schedule skipped:', err);
+            }
+        }
+
+        async function sendSystemOrBannerNotification(title, body) {
             showToast(`${title} — ${body}`);
+            try {
+                const localNotif = getNativeLocalNotificationsPlugin();
+                if (localNotif) {
+                    await localNotif.schedule({
+                        notifications: [{
+                            id: Math.floor(Math.random() * 900000) + 100,
+                            title,
+                            body,
+                            channelId: 'mosaedi_alerts',
+                            schedule: { at: new Date(Date.now() + 800), allowWhileIdle: true }
+                        }]
+                    });
+                    return;
+                }
+            } catch (_) {}
+
             try {
                 if ('Notification' in window && Notification.permission === 'granted') {
                     new Notification(title, { body });
@@ -1634,17 +1850,11 @@
             toast.classList.add('toast-active');
         }
 
-        function requestSystemNotificationsAndNotify() {
-            try {
-                if ('Notification' in window && Notification.permission === 'default') {
-                    Notification.requestPermission().then(() => {
-                        sendSystemOrBannerNotification('تنبيهات المساعد الذكي', 'تم تفعيل التنبيهات للمهام ومواقيت الصلاة.');
-                    }).catch(() => {
-                        showToast('تنبيهات المساعد الذكي مفعّلة وجاهزة.');
-                    });
-                } else {
-                    sendSystemOrBannerNotification('تنبيهات المساعد الذكي', 'تنبيهات المهام ومواقيت الصلاة مفعّلة.');
-                }
+        async function requestSystemNotificationsAndNotify() {
+            await requestSystemNotificationPermissionSilently();
+            await scheduleNativeNotifications();
+            await sendSystemOrBannerNotification('تنبيهات المساعد الذكي', 'الإشعارات مفعّلة وتعمل حتى عند غلق التطبيق!');
+        }
             } catch (_) {
                 showToast('تنبيهات المساعد الذكي مفعّلة وجاهزة.');
             }
@@ -1761,6 +1971,8 @@
         function bootApp() {
             loadStateFromStorage();
             setupBrowserBackHandler();
+            requestSystemNotificationPermissionSilently();
+            scheduleNativeNotifications();
             switchTab('today');
             runScheduleAlertsMonitor();
             setInterval(runScheduleAlertsMonitor, 30000);
