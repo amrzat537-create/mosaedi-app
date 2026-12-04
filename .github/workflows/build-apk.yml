@@ -1,4 +1,3 @@
-
 name: Build Mosaedi APK
 
 on:
@@ -6,6 +5,7 @@ on:
   push:
     branches:
       - main
+      - master
 
 jobs:
   build:
@@ -29,7 +29,6 @@ jobs:
       - name: Prepare Web Assets and Capacitor Project
         run: |
           set -e
-
           mkdir -p android-wrapper/www
 
           if [ -f "index.html" ]; then
@@ -37,73 +36,65 @@ jobs:
           elif [ -f "Index.html" ]; then
             cp Index.html android-wrapper/www/index.html
           else
-            echo "Error: index.html not found in repository root"
+            echo "ERROR: index.html was not found in the repository root."
             ls -la
             exit 1
           fi
 
           cd android-wrapper
-
           npm init -y
-
           npm install --no-audit --no-fund \
             @capacitor/core@6 \
             @capacitor/cli@6 \
-            @capacitor/android@6
+            @capacitor/android@6 \
+            @capacitor/app@6 \
+            @capacitor/local-notifications@6
 
           npx cap init Mosaedi com.mosaedi.assistant --web-dir www
-
           npx cap add android
+          npx cap sync android
 
-      - name: Configure App Name and Permissions
+      - name: Configure App Name and Android Permissions
         run: |
           set -e
-
           node <<'NODE'
-          const fs = require("fs");
+          const fs = require('fs');
+          const path = 'android-wrapper/android/app/src/main';
+          const stringsPath = `${path}/res/values/strings.xml`;
+          const manifestPath = `${path}/AndroidManifest.xml`;
 
-          const sPath = "android-wrapper/android/app/src/main/res/values/strings.xml";
-
-          if (fs.existsSync(sPath)) {
-            let s = fs.readFileSync(sPath, "utf8");
-
-            s = s.replace(
-              /<string name="app_name">.*?<\/string>/,
-              '<string name="app_name">مساعدي</string>'
-            );
-
-            fs.writeFileSync(sPath, s, "utf8");
-          }
-
-          const mPath = "android-wrapper/android/app/src/main/AndroidManifest.xml";
-
-          if (fs.existsSync(mPath)) {
-            let m = fs.readFileSync(mPath, "utf8");
-
-            const perms = `
-              <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
-              <uses-permission android:name="android.permission.VIBRATE" />
-              <uses-permission android:name="android.permission.WAKE_LOCK" />
-            `;
-
-            if (!m.includes("POST_NOTIFICATIONS") && m.includes("<application")) {
-              m = m.replace("<application", perms + "\n    <application");
+          if (fs.existsSync(stringsPath)) {
+            let strings = fs.readFileSync(stringsPath, 'utf8');
+            if (/<string name="app_name">.*?<\/string>/.test(strings)) {
+              strings = strings.replace(/<string name="app_name">.*?<\/string>/, '<string name="app_name">مساعدي</string>');
             }
-
-            fs.writeFileSync(mPath, m, "utf8");
+            fs.writeFileSync(stringsPath, strings, 'utf8');
           }
 
-          console.log("App configuration completed.");
+          if (fs.existsSync(manifestPath)) {
+            let manifest = fs.readFileSync(manifestPath, 'utf8');
+            const permissions = [
+              'android.permission.POST_NOTIFICATIONS',
+              'android.permission.VIBRATE',
+              'android.permission.WAKE_LOCK',
+              'android.permission.SCHEDULE_EXACT_ALARM'
+            ];
+            const missing = permissions
+              .filter(permission => !manifest.includes(`android:name="${permission}"`))
+              .map(permission => `    <uses-permission android:name="${permission}" />`)
+              .join('\n');
+            if (missing) manifest = manifest.replace('<application', `${missing}\n    <application`);
+            fs.writeFileSync(manifestPath, manifest, 'utf8');
+          } else {
+            throw new Error(`AndroidManifest.xml not found: ${manifestPath}`);
+          }
           NODE
 
       - name: Build Debug APK with Gradle
         run: |
           set -e
-
           cd android-wrapper/android
-
           chmod +x gradlew
-
           ./gradlew assembleDebug
 
       - name: Upload APK Artifact
