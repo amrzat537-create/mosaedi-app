@@ -154,6 +154,48 @@
             animation: dropDown 4.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
         }
 
+
+        /* ===== Mosaedi alert popup + prayer UI ===== */
+        .mz-alert-overlay { position: absolute; inset: 0; z-index: 90; display: flex; align-items: center; justify-content: center; padding: 22px; background: rgba(2, 6, 14, 0.82); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+        .mz-alert-card { width: 100%; max-width: 360px; text-align: center; padding: 26px 20px 20px; border-radius: 28px; background: linear-gradient(160deg, #111a2e 0%, #0b1220 100%); border: 1px solid rgba(99, 102, 241, 0.45); box-shadow: 0 0 60px -10px rgba(99, 102, 241, 0.55), 0 25px 50px -12px rgba(0, 0, 0, 0.8); animation: mzPop 0.35s cubic-bezier(0.16, 1, 0.3, 1) both; }
+        .mz-alert-card.mz-prayer { border-color: rgba(16, 185, 129, 0.5); box-shadow: 0 0 60px -10px rgba(16, 185, 129, 0.55), 0 25px 50px -12px rgba(0, 0, 0, 0.8); }
+        .mz-alert-icon { position: relative; width: 78px; height: 78px; margin: 0 auto 14px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 30px; color: #a5b4fc; background: rgba(99, 102, 241, 0.16); border: 1px solid rgba(99, 102, 241, 0.4); }
+        .mz-alert-icon i { animation: mzShake 1.4s ease-in-out infinite; transform-origin: 50% 20%; }
+        .mz-prayer .mz-alert-icon { color: #6ee7b7; background: rgba(16, 185, 129, 0.16); border-color: rgba(16, 185, 129, 0.45); }
+        .mz-ring { position: absolute; inset: -2px; border-radius: 50%; border: 2px solid currentColor; opacity: 0; animation: mzRing 1.8s ease-out infinite; }
+        .mz-alert-tag { display: inline-block; font-size: 11px; font-weight: 800; padding: 3px 12px; border-radius: 999px; color: #a5b4fc; background: rgba(99, 102, 241, 0.14); margin-bottom: 8px; }
+        .mz-prayer .mz-alert-tag { color: #6ee7b7; background: rgba(16, 185, 129, 0.14); }
+        .mz-alert-card h3 { margin: 0 0 6px; font-size: 19px; font-weight: 800; color: #fff; line-height: 1.5; }
+        .mz-alert-card p { margin: 0; font-size: 13px; color: #cbd5e1; line-height: 1.9; }
+        .mz-alert-time { margin-top: 8px; font-size: 11px; color: #64748b; font-family: ui-monospace, Menlo, monospace; }
+        .mz-alert-actions { display: flex; gap: 10px; margin-top: 18px; }
+        .mz-alert-actions button { flex: 1; padding: 12px 8px; border-radius: 14px; border: 0; font-family: inherit; font-size: 13px; font-weight: 800; cursor: pointer; }
+        .mz-btn-primary { background: #4f46e5; color: #fff; }
+        .mz-prayer .mz-btn-primary { background: #059669; }
+        .mz-btn-ghost { background: #1e293b; color: #e2e8f0; }
+        @keyframes mzPop { from { opacity: 0; transform: scale(0.88) translateY(20px); } to { opacity: 1; transform: scale(1) translateY(0); } }
+        @keyframes mzRing { 0% { transform: scale(1); opacity: 0.7; } 100% { transform: scale(1.7); opacity: 0; } }
+        @keyframes mzShake { 0%, 100% { transform: rotate(0); } 10%, 30%, 50% { transform: rotate(14deg); } 20%, 40% { transform: rotate(-14deg); } 60% { transform: rotate(0); } }
+
+        .mz-chips { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+        .mz-chip { text-align: center; padding: 8px 2px; border-radius: 12px; background: #0b1220; border: 1px solid #1e293b; font-size: 10px; color: #64748b; }
+        .mz-chip b { display: block; font-size: 11px; margin-bottom: 2px; }
+        .mz-chip.cur { border-color: rgba(16, 185, 129, 0.7); color: #6ee7b7; background: rgba(16, 185, 129, 0.1); }
+        .mz-chip.ok { border-color: rgba(16, 185, 129, 0.35); color: #6ee7b7; }
+        .mz-chip.no { border-color: rgba(244, 63, 94, 0.35); color: #fda4af; }
+        .mz-day { background: #0b1220; border: 1px solid #1e293b; border-radius: 18px; padding: 12px; margin-bottom: 10px; }
+        .mz-day-head { display: flex; justify-content: space-between; align-items: center; padding-bottom: 8px; margin-bottom: 6px; border-bottom: 1px solid #1e293b; }
+        .mz-day-title { font-size: 13px; font-weight: 800; color: #fff; }
+        .mz-day-count { font-size: 10px; font-weight: 700; color: #6ee7b7; background: rgba(16, 185, 129, 0.12); padding: 2px 8px; border-radius: 999px; }
+        .mz-prow { display: flex; justify-content: space-between; align-items: center; padding: 7px 0; font-size: 12px; color: #e2e8f0; }
+        .mz-prow + .mz-prow { border-top: 1px dashed #1e293b; }
+        .mz-badge { font-size: 11px; font-weight: 800; padding: 3px 10px; border-radius: 10px; }
+        .mz-badge.ok { color: #6ee7b7; background: rgba(16, 185, 129, 0.16); border: 1px solid rgba(16, 185, 129, 0.35); }
+        .mz-badge.no { color: #fda4af; background: rgba(244, 63, 94, 0.16); border: 1px solid rgba(244, 63, 94, 0.35); }
+        .mz-badge.pending { color: #fcd34d; background: rgba(245, 158, 11, 0.14); border: 1px solid rgba(245, 158, 11, 0.35); }
+        .mz-badge.idle { color: #94a3b8; background: rgba(100, 116, 139, 0.14); border: 1px solid rgba(100, 116, 139, 0.3); }
+        .mz-dhikr-done { border-color: rgba(16, 185, 129, 0.5) !important; opacity: 0.75; }
+
         #runtime-error-banner {
             display: none;
             position: fixed;
@@ -175,6 +217,21 @@
     <div id="runtime-error-banner"></div>
 
     <div id="app-frame">
+
+        <!-- Mosaedi on-screen alert popup -->
+        <div id="mz-alert" class="hidden mz-alert-overlay">
+            <div id="mz-alert-card" class="mz-alert-card">
+                <div class="mz-alert-icon"><span class="mz-ring"></span><i id="mz-alert-icon" class="fas fa-bell"></i></div>
+                <span id="mz-alert-tag" class="mz-alert-tag">تنبيه</span>
+                <h3 id="mz-alert-title"></h3>
+                <p id="mz-alert-body"></p>
+                <div id="mz-alert-time" class="mz-alert-time"></div>
+                <div class="mz-alert-actions">
+                    <button id="mz-alert-primary" class="mz-btn-primary hidden" onclick="runAlertPrimary()"></button>
+                    <button class="mz-btn-ghost" onclick="dismissAlert()">تمام</button>
+                </div>
+            </div>
+        </div>
 
         <!-- Smart Notification Banner -->
         <div id="smart-toast" class="hidden absolute top-4 left-1/2 -translate-x-1/2 w-[90%] z-50 bg-slate-900/95 border border-indigo-500/40 rounded-2xl p-3.5 shadow-2xl glow-indigo">
@@ -533,7 +590,7 @@
                 <div class="flex justify-between items-center border-b border-slate-800 pb-3">
                     <div>
                         <h3 class="text-base font-extrabold text-white">سجل صلواتي</h3>
-                        <p class="text-[11px] text-slate-400">بيانات الصلوات المسجلة (نعم / لا)</p>
+                        <p class="text-[11px] text-slate-400">كل يوم وصلواته الخمس ونتيجتها</p>
                     </div>
                     <button onclick="closeModal('prayer-log-modal')" class="text-slate-400 hover:text-white w-8 h-8 rounded-xl bg-slate-800 flex items-center justify-center">
                         <i class="fas fa-times"></i>
@@ -596,7 +653,7 @@
         });
 
         const STORAGE_KEY = 'mosaedi_assistant_state_v1';
-        const todayISO = new Date().toISOString().slice(0, 10);
+        const todayISO = (function(){ const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); })();
 
         let currentTab = 'today';
         let activeSectionDetail = null;
@@ -613,28 +670,48 @@
             { id: 'finance', name: 'المالية', icon: 'fa-wallet', color: 'teal', bgClass: 'bg-teal-500/10', textClass: 'text-teal-400', borderClass: 'border-teal-500/30' }
         ];
 
+        function makeDailyAdhkar(isMorning) {
+            const px = isMorning ? 'm' : 'e';
+            const A = isMorning
+                ? { greet: 'أَصْبَحْنَا وَأَصْبَحَ', day: 'هَذَا الْيَوْمِ', after: 'بَعْدَهُ', b1: 'بِكَ أَصْبَحْنَا، وَبِكَ أَمْسَيْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ وَإِلَيْكَ النُّشُورُ', s: 'أَصْبَحْتُ', fit: 'أَصْبَحْنَا', nm: 'أَصْبَحَ' }
+                : { greet: 'أَمْسَيْنَا وَأَمْسَى', day: 'هَذِهِ اللَّيْلَةِ', after: 'بَعْدَهَا', b1: 'بِكَ أَمْسَيْنَا، وَبِكَ أَصْبَحْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ وَإِلَيْكَ الْمَصِيرُ', s: 'أَمْسَيْتُ', fit: 'أَمْسَيْنَا', nm: 'أَمْسَى' };
+            const items = [
+                ['أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ: اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ ۚ لَهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ ۗ مَنْ ذَا الَّذِي يَشْفَعُ عِنْدَهُ إِلَّا بِإِذْنِهِ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَيْءٍ مِنْ عِلْمِهِ إِلَّا بِمَا شَاءَ ۚ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ ۖ وَلَا يَئُودُهُ حِفْظُهُمَا ۚ وَهُوَ الْعَلِيُّ الْعَظِيمُ.', 1],
+                ['بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ: قُلْ هُوَ اللَّهُ أَحَدٌ، اللَّهُ الصَّمَدُ، لَمْ يَلِدْ وَلَمْ يُولَدْ، وَلَمْ يَكُن لَّهُ كُفُوًا أَحَدٌ.', 3],
+                ['بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ: قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ، مِن شَرِّ مَا خَلَقَ، وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ، وَمِن شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ، وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ.', 3],
+                ['بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ: قُلْ أَعُوذُ بِرَبِّ النَّاسِ، مَلِكِ النَّاسِ، إِلَٰهِ النَّاسِ، مِن شَرِّ الْوَسْوَاسِ الْخَنَّاسِ، الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ، مِنَ الْجِنَّةِ وَالنَّاسِ.', 3],
+                [A.greet + ' الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ. رَبِّ أَسْأَلُكَ خَيْرَ مَا فِي ' + A.day + ' وَخَيْرَ مَا ' + A.after + '، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِي ' + A.day + ' وَشَرِّ مَا ' + A.after + '، رَبِّ أَعُوذُ بِكَ مِنَ الْكَسَلِ وَسُوءِ الْكِبَرِ، رَبِّ أَعُوذُ بِكَ مِنْ عَذَابٍ فِي النَّارِ وَعَذَابٍ فِي الْقَبْرِ.', 1],
+                ['اللَّهُمَّ ' + A.b1 + '.', 1],
+                ['اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ، وَأَبُوءُ بِذَنْبِي فَاغْفِرْ لِي فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ. (سيد الاستغفار)', 1],
+                ['اللَّهُمَّ إِنِّي ' + A.s + ' أُشْهِدُكَ، وَأُشْهِدُ حَمَلَةَ عَرْشِكَ، وَمَلَائِكَتَكَ، وَجَمِيعَ خَلْقِكَ، أَنَّكَ أَنْتَ اللَّهُ لَا إِلَهَ إِلَّا أَنْتَ وَحْدَكَ لَا شَرِيكَ لَكَ، وَأَنَّ مُحَمَّدًا عَبْدُكَ وَرَسُولُكَ.', 4],
+                ['اللَّهُمَّ مَا ' + A.nm + ' بِي مِنْ نِعْمَةٍ أَوْ بِأَحَدٍ مِنْ خَلْقِكَ فَمِنْكَ وَحْدَكَ لَا شَرِيكَ لَكَ، فَلَكَ الْحَمْدُ وَلَكَ الشُّكْرُ.', 1],
+                ['اللَّهُمَّ عَافِنِي فِي بَدَنِي، اللَّهُمَّ عَافِنِي فِي سَمْعِي، اللَّهُمَّ عَافِنِي فِي بَصَرِي، لَا إِلَهَ إِلَّا أَنْتَ. اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْكُفْرِ وَالْفَقْرِ، وَأَعُوذُ بِكَ مِنْ عَذَابِ الْقَبْرِ، لَا إِلَهَ إِلَّا أَنْتَ.', 3],
+                ['حَسْبِيَ اللَّهُ لَا إِلَهَ إِلَّا هُوَ عَلَيْهِ تَوَكَّلْتُ وَهُوَ رَبُّ الْعَرْشِ الْعَظِيمِ.', 7],
+                ['اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي الدُّنْيَا وَالْآخِرَةِ، اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي دِينِي وَدُنْيَايَ وَأَهْلِي وَمَالِي، اللَّهُمَّ اسْتُرْ عَوْرَاتِي وَآمِنْ رَوْعَاتِي، اللَّهُمَّ احْفَظْنِي مِنْ بَيْنِ يَدَيَّ وَمِنْ خَلْفِي وَعَنْ يَمِينِي وَعَنْ شِمَالِي وَمِنْ فَوْقِي، وَأَعُوذُ بِعَظَمَتِكَ أَنْ أُغْتَالَ مِنْ تَحْتِي.', 1],
+                ['اللَّهُمَّ عَالِمَ الْغَيْبِ وَالشَّهَادَةِ فَاطِرَ السَّمَاوَاتِ وَالْأَرْضِ، رَبَّ كُلِّ شَيْءٍ وَمَلِيكَهُ، أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا أَنْتَ، أَعُوذُ بِكَ مِنْ شَرِّ نَفْسِي وَمِنْ شَرِّ الشَّيْطَانِ وَشِرْكِهِ، وَأَنْ أَقْتَرِفَ عَلَى نَفْسِي سُوءًا أَوْ أَجُرَّهُ إِلَى مُسْلِمٍ.', 1],
+                ['بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ.', 3],
+                ['رَضِيتُ بِاللَّهِ رَبًّا، وَبِالْإِسْلَامِ دِينًا، وَبِمُحَمَّدٍ ﷺ نَبِيًّا.', 3],
+                ['يَا حَيُّ يَا قَيُّومُ بِرَحْمَتِكَ أَسْتَغِيثُ، أَصْلِحْ لِي شَأْنِي كُلَّهُ وَلَا تَكِلْنِي إِلَى نَفْسِي طَرْفَةَ عَيْنٍ.', 1],
+                [A.fit + ' عَلَى فِطْرَةِ الْإِسْلَامِ، وَعَلَى كَلِمَةِ الْإِخْلَاصِ، وَعَلَى دِينِ نَبِيِّنَا مُحَمَّدٍ ﷺ، وَعَلَى مِلَّةِ أَبِينَا إِبْرَاهِيمَ حَنِيفًا مُسْلِمًا وَمَا كَانَ مِنَ الْمُشْرِكِينَ.', 1],
+                ['سُبْحَانَ اللَّهِ وَبِحَمْدِهِ.', 100],
+                ['لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ.', 10],
+                ['سُبْحَانَ اللَّهِ وَبِحَمْدِهِ عَدَدَ خَلْقِهِ، وَرِضَا نَفْسِهِ، وَزِنَةَ عَرْشِهِ، وَمِدَادَ كَلِمَاتِهِ.', 3],
+                ['أَسْتَغْفِرُ اللَّهَ وَأَتُوبُ إِلَيْهِ.', 100],
+                ['أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ.', 3],
+                ['اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَى نَبِيِّنَا مُحَمَّدٍ.', 10]
+            ];
+            if (isMorning) {
+                items.push(['اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا، وَرِزْقًا طَيِّبًا، وَعَمَلًا مُتَقَبَّلًا.', 1]);
+            } else {
+                items.push(['آمَنَ الرَّسُولُ بِمَا أُنزِلَ إِلَيْهِ مِن رَّبِّهِ وَالْمُؤْمِنُونَ ۚ كُلٌّ آمَنَ بِاللَّهِ وَمَلَائِكَتِهِ وَكُتُبِهِ وَرُسُلِهِ لَا نُفَرِّقُ بَيْنَ أَحَدٍ مِّن رُّسُلِهِ ۚ وَقَالُوا سَمِعْنَا وَأَطَعْنَا ۖ غُفْرَانَكَ رَبَّنَا وَإِلَيْكَ الْمَصِيرُ. لَا يُكَلِّفُ اللَّهُ نَفْسًا إِلَّا وُسْعَهَا ۚ لَهَا مَا كَسَبَتْ وَعَلَيْهَا مَا اكْتَسَبَتْ ۗ رَبَّنَا لَا تُؤَاخِذْنَا إِن نَّسِينَا أَوْ أَخْطَأْنَا ۚ رَبَّنَا وَلَا تَحْمِلْ عَلَيْنَا إِصْرًا كَمَا حَمَلْتَهُ عَلَى الَّذِينَ مِن قَبْلِنَا ۚ رَبَّنَا وَلَا تُحَمِّلْنَا مَا لَا طَاقَةَ لَنَا بِهِ ۖ وَاعْفُ عَنَّا وَاغْفِرْ لَنَا وَارْحَمْنَا ۚ أَنتَ مَوْلَانَا فَانصُرْنَا عَلَى الْقَوْمِ الْكَافِرِينَ.', 1]);
+            }
+            return items.map((it, i) => ({ id: px + (i + 1), text: it[0], target: it[1], count: 0 }));
+        }
+
+        let adhkarDay = null;
         let adhkarData = {
-            morning: [
-                { id: 'm1', text: 'أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لاَ إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ.', target: 1, count: 0 },
-                { id: 'm2', text: 'اللَّهُمَّ بِكَ أَصْبَحْنَا، وَبِكَ أَمْسَيْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ وَإِلَيْكَ النُّشُورُ.', target: 1, count: 0 },
-                { id: 'm3', text: 'سُبْحَانَ اللَّهِ وَبِحَمْدِهِ.', target: 100, count: 0 },
-                { id: 'm4', text: 'أَسْتَغْفِرُ اللَّهَ وَأَتُوبُ إِلَيْهِ.', target: 100, count: 0 },
-                { id: 'm5', text: 'اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ ۚ لَهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ ۗ مَنْ ذَا الَّذِي يَشْفَعُ عِنْدَهُ إِلَّا بِإِذْنِهِ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَيْءٍ مِنْ عِلْمِهِ إِلَّا بِمَا شَاءَ ۚ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ ۖ وَلَا يَئُودُهُ حِفْظُهُمَا ۚ وَهُوَ الْعَلِيُّ الْعَظِيمُ (البقرة: 255).', target: 1, count: 0 },
-                { id: 'm6', text: 'قُلْ هُوَ اللَّهُ أَحَدٌ، قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ، قُلْ أَعُوذُ بِرَبِّ النَّاسِ.', target: 3, count: 0 },
-                { id: 'm7', text: 'رَضِيتُ بِاللَّهِ رَبًّا، وَبِالإِسْلَامِ دِينًا، وَبِمُحَمَّدٍ ﷺ نَبِيًّا.', target: 3, count: 0 },
-                { id: 'm8', text: 'اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي الدُّنْيَا وَالْآخِرَةِ.', target: 1, count: 0 },
-                { id: 'm9', text: 'لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ.', target: 10, count: 0 }
-            ],
-            evening: [
-                { id: 'e1', text: 'أَمْسَيْنَا وَأَمْسَى الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لاَ إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ.', target: 1, count: 0 },
-                { id: 'e2', text: 'اللَّهُمَّ بِكَ أَمْسَيْنَا، وَبِكَ أَصْبَحْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ وَإِلَيْكَ الْمَصِيرُ.', target: 1, count: 0 },
-                { id: 'e3', text: 'أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ.', target: 3, count: 0 },
-                { id: 'e4', text: 'سُبْحَانَ اللَّهِ وَبِحَمْدِهِ.', target: 100, count: 0 },
-                { id: 'e5', text: 'اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ ۚ لَهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ ۗ مَنْ ذَا الَّذِي يَشْفَعُ عِنْدَهُ إِلَّا بِإِذْنِهِ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَيْءٍ مِنْ عِلْمِهِ إِلَّا بِمَا شَاءَ ۚ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ ۖ وَلَا يَئُودُهُ حِفْظُهُمَا ۚ وَهُوَ الْعَلِيُّ الْعَظِيمُ (البقرة: 255).', target: 1, count: 0 },
-                { id: 'e6', text: 'قُلْ هُوَ اللَّهُ أَحَدٌ، قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ، قُلْ أَعُوذُ بِرَبِّ النَّاسِ.', target: 3, count: 0 },
-                { id: 'e7', text: 'أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ.', target: 3, count: 0 },
-                { id: 'e8', text: 'اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي الدُّنْيَا وَالْآخِرَةِ.', target: 1, count: 0 }
-            ],
+            morning: makeDailyAdhkar(true),
+            evening: makeDailyAdhkar(false),
             after_prayer: [
                 { id: 'p1', text: 'أَسْتَغْفِرُ اللَّهَ (ثلاثاً)، اللَّهُمَّ أَنْتَ السَّلاَمُ وَمِنْكَ السَّلاَمُ، تَبَارَكْتَ يَا ذَا الْجَلاَلِ وَالإِكْرَامِ.', target: 1, count: 0 },
                 { id: 'p2', text: 'سُبْحَانَ اللَّهِ.', target: 33, count: 0 },
@@ -741,12 +818,10 @@
         let prayerLocation = null;
         let prayerLocationLabel = 'لم يتم تحديد الموقع';
 
-        let prayerHistory = [
-            { id: 'p_init_1', prayerName: 'الفجر', date: todayISO, time: '05:21 ص', prayed: true },
-            { id: 'p_init_2', prayerName: 'الظهر', date: todayISO, time: '12:03 م', prayed: true }
-        ];
+        let prayerHistory = [];
 
         let pendingPrayerCheckName = null;
+        let pendingPrayerCheckDate = null;
         let triggeredPrayerPreAlerts = {};
         let triggeredPrayerFollowups = {};
 
@@ -767,6 +842,7 @@
                     writingStats,
                     readingBooks,
                     adhkarData,
+                    adhkarDay,
                     prayerHistory,
                     triggeredPrayerPreAlerts,
                     triggeredPrayerFollowups,
@@ -792,6 +868,7 @@
                 if (Array.isArray(data.financeTransactions)) financeTransactions = data.financeTransactions;
                 if (data.writingStats) writingStats = data.writingStats;
                 if (Array.isArray(data.readingBooks)) readingBooks = data.readingBooks;
+                if (data.adhkarDay) adhkarDay = data.adhkarDay;
                 if (data.adhkarData && typeof data.adhkarData === 'object') {
                     Object.keys(adhkarData).forEach(group => {
                         const saved = Array.isArray(data.adhkarData[group]) ? data.adhkarData[group] : [];
@@ -1198,10 +1275,72 @@
             `;
         }
 
+        function getPrayerWindowInfo() {
+            const now = new Date();
+            const nowMin = now.getHours() * 60 + now.getMinutes();
+            const list = prayerTimes
+                .map(p => ({ name: p.name, time: p.time, mins: parseArabicTimeToMinutes(p.time) }))
+                .filter(p => p.mins !== null)
+                .sort((a, b) => a.mins - b.mins);
+            if (!list.length) return { current: null, next: null, dateKey: localDateKey(now), nowMin };
+            let current = null, next = null, dateKey = localDateKey(now);
+            list.forEach(p => {
+                if (p.mins <= nowMin) current = p;
+                else if (!next) next = p;
+            });
+            if (!current) {
+                // بعد منتصف الليل وقبل الفجر: لسه وقت العشاء بتاع امبارح
+                current = list[list.length - 1];
+                dateKey = localDateKey(new Date(now.getFullYear(), now.getMonth(), now.getDate() - 1));
+            }
+            if (!next) next = list[0];
+            return { current, next, dateKey, nowMin };
+        }
+
+        function findPrayerRecord(dateKey, name) {
+            return prayerHistory.find(r => r.date === dateKey && r.prayerName === name) || null;
+        }
+
+        function formatDayLabel(key) {
+            const [y, m, d] = key.split('-').map(Number);
+            const wd = new Date(y, m - 1, d).toLocaleDateString('ar-EG', { weekday: 'long' });
+            return `${wd} ${d}-${m}-${y}`;
+        }
+
         function renderPrayerAdhkarDetail(container) {
             const currentList = adhkarData[adhkarSubTab] || [];
             const yesCount = prayerHistory.filter(p => p.prayed).length;
             const noCount = prayerHistory.filter(p => !p.prayed).length;
+            const info = getPrayerWindowInfo();
+            const todayKey = localDateKey(new Date());
+
+            let logBlock = '<p class="text-xs text-slate-400">حدد موقعك الأول علشان مواقيت الصلاة تتحدد.</p>';
+            if (info.current) {
+                const rec = findPrayerRecord(info.dateKey, info.current.name);
+                const chips = ['الفجر', 'الظهر', 'العصر', 'المغرب', 'العشاء'].map(name => {
+                    const r = findPrayerRecord(todayKey, name);
+                    const pt = prayerTimes.find(x => x.name === name);
+                    const mins = pt ? parseArabicTimeToMinutes(pt.time) : null;
+                    const isCur = info.dateKey === todayKey && info.current.name === name;
+                    let cls = '', mark = '<i class="fas fa-lock" style="font-size:9px"></i>';
+                    if (r) { cls = r.prayed ? 'ok' : 'no'; mark = r.prayed ? '✓' : '✗'; }
+                    else if (isCur) { cls = 'cur'; mark = '●'; }
+                    else if (mins !== null && mins <= info.nowMin) { mark = '—'; }
+                    return `<div class="mz-chip ${cls}"><b>${name}</b>${mark}</div>`;
+                }).join('');
+                logBlock = `
+                    <div class="mz-chips">${chips}</div>
+                    <div class="flex items-center justify-between gap-2 pt-3">
+                        <div class="min-w-0">
+                            <p class="text-xs font-bold text-slate-100">وقت صلاة ${info.current.name} دلوقتي</p>
+                            <p class="text-[10px] text-slate-400 mt-0.5">${rec ? (rec.prayed ? 'اتسجلت: تمت ✓' : 'اتسجلت: لم تتم ✗') : 'لسه ما اتسجلتش'} • الجاية: ${info.next.name} ${info.next.time}</p>
+                        </div>
+                        <button onclick="openPrayerCheckModal()" class="shrink-0 px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold">
+                            ${rec ? 'تعديل' : 'سجّل صلاة ' + info.current.name}
+                        </button>
+                    </div>
+                    <p class="text-[10px] text-slate-500 pt-1">التسجيل متاح لصلاة الوقت الحالي بس، والباقي مقفول لحد ما وقته يدخل.</p>`;
+            }
 
             container.innerHTML = `
                 <div class="space-y-4 animate-slide-up">
@@ -1209,18 +1348,13 @@
                         <div class="flex justify-between items-center">
                             <div>
                                 <h3 class="text-sm font-extrabold text-white">متابعة وسجل الصلوات</h3>
-                                <p class="text-[11px] text-slate-400">صليت: <strong class="text-emerald-400 font-mono">${yesCount}</strong> • لم أصلِّ: <strong class="text-rose-400 font-mono">${noCount}</strong></p>
+                                <p class="text-[11px] text-slate-400">تمت: <strong class="text-emerald-400 font-mono">${yesCount}</strong> • لم تتم: <strong class="text-rose-400 font-mono">${noCount}</strong></p>
                             </div>
                             <button onclick="openPrayerLogModal()" class="px-3 py-2 rounded-xl bg-emerald-500/15 border border-emerald-500/35 text-emerald-300 text-xs font-bold">
-                                سجل صلواتي (${prayerHistory.length})
+                                سجل صلواتي
                             </button>
                         </div>
-                        <div class="flex items-center justify-between gap-2 pt-2 border-t border-slate-800/80">
-                            <span class="text-xs text-slate-300">تسجيل صلاة الآن:</span>
-                            <button onclick="openPrayerCheckModal('الفرض الحالي')" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold">
-                                صليت ولا لا؟
-                            </button>
-                        </div>
+                        <div class="pt-2 border-t border-slate-800/80">${logBlock}</div>
                     </div>
 
                     <div class="bg-slate-900 border border-sky-500/20 rounded-2xl p-3 flex items-center justify-between gap-3">
@@ -1237,10 +1371,10 @@
                     </div>
                     <div class="space-y-2.5">
                         ${currentList.map(item => `
-                            <div onclick="incrementDhikr('${adhkarSubTab}', '${item.id}')" class="cursor-pointer bg-slate-900 border border-slate-800 rounded-2xl p-3.5">
+                            <div onclick="incrementDhikr('${adhkarSubTab}', '${item.id}')" class="cursor-pointer bg-slate-900 border border-slate-800 rounded-2xl p-3.5 ${item.count >= item.target ? 'mz-dhikr-done' : ''}">
                                 <p class="text-xs font-bold text-slate-100 leading-loose">${item.text}</p>
                                 <div class="mt-2 flex justify-between items-center text-xs">
-                                    <span class="text-slate-400">اضغط للتسبيح</span>
+                                    <span class="text-slate-400">${item.count >= item.target ? 'تم ✓' : 'اضغط للتسبيح'}</span>
                                     <span class="font-mono font-extrabold text-emerald-400">${item.count} / ${item.target}</span>
                                 </div>
                             </div>
@@ -1251,49 +1385,87 @@
         }
 
         function openPrayerCheckModal(prayerName) {
-            pendingPrayerCheckName = prayerName;
-            document.getElementById('prayer-check-title').textContent = `صلاة ${prayerName}`;
+            const info = getPrayerWindowInfo();
+            if (!info.current) {
+                showToast('حدد موقعك الأول علشان مواقيت الصلاة تتحدد.');
+                return;
+            }
+            if (prayerName && prayerName !== info.current.name) {
+                showToast(`تسجيل صلاة ${prayerName} مش متاح دلوقتي، وقت ${info.current.name} هو الشغال.`);
+                return;
+            }
+            pendingPrayerCheckName = info.current.name;
+            pendingPrayerCheckDate = info.dateKey;
+            document.getElementById('prayer-check-title').textContent = `صلاة ${info.current.name}`;
             openModal('prayer-check-modal');
         }
 
         function recordPrayerAnswer(prayed) {
             const prayerName = pendingPrayerCheckName || 'الصلاة';
             const now = new Date();
+            const dateKey = pendingPrayerCheckDate || localDateKey(now);
+            prayerHistory = prayerHistory.filter(r => !(r.date === dateKey && r.prayerName === prayerName));
             prayerHistory.unshift({
                 id: 'p_' + Date.now(),
                 prayerName,
-                date: now.toISOString().slice(0, 10),
+                date: dateKey,
                 time: now.toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' }),
                 prayed: Boolean(prayed)
             });
             pendingPrayerCheckName = null;
+            pendingPrayerCheckDate = null;
             closeModal('prayer-check-modal');
             saveStateToStorage();
-            showToast(prayed ? `تم تسجيل إنك صليت (${prayerName}) في سجل صلواتك.` : `تم تسجيل (${prayerName}: لا) في سجل صلواتك.`);
+            showToast(prayed ? `تم تسجيل إنك صليت ${prayerName}.` : `تم تسجيل إن صلاة ${prayerName} لم تتم.`);
             if (activeSectionDetail === 'prayer') renderCurrentView();
         }
 
         function openPrayerLogModal() {
             const listEl = document.getElementById('prayer-log-list');
-            if (!prayerHistory.length) {
-                listEl.innerHTML = `<p class="text-center text-xs text-slate-400 py-8">لا توجد صلوات مسجلة بعد.</p>`;
-            } else {
-                listEl.innerHTML = prayerHistory.map(item => `
-                    <div class="bg-slate-950 border border-slate-800 rounded-2xl p-3 flex justify-between items-center">
-                        <div>
-                            <div class="text-xs font-extrabold text-white">صلاة ${item.prayerName}</div>
-                            <div class="text-[10px] text-slate-400 font-mono mt-0.5">${item.date} • ${item.time}</div>
-                        </div>
-                        <span class="px-2.5 py-1 rounded-xl text-xs font-extrabold ${item.prayed ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30' : 'bg-rose-500/20 text-rose-300 border border-rose-500/30'}">
-                            ${item.prayed ? 'نعم' : 'لا'}
-                        </span>
-                    </div>
-                `).join('');
-            }
+            const info = getPrayerWindowInfo();
+            const todayKey = localDateKey(new Date());
+            const order = ['الفجر', 'الظهر', 'العصر', 'المغرب', 'العشاء'];
+            const dates = new Set(prayerHistory.map(r => r.date));
+            dates.add(todayKey);
+            const days = [...dates].sort().reverse().slice(0, 60);
+
+            listEl.innerHTML = days.map(dateKey => {
+                const rows = order.map(name => {
+                    const rec = findPrayerRecord(dateKey, name);
+                    let cls, label, sub = '';
+                    if (rec) {
+                        cls = rec.prayed ? 'ok' : 'no';
+                        label = rec.prayed ? 'تمت ✓' : 'لم تتم ✗';
+                        sub = rec.time;
+                    } else if (info.current && info.dateKey === dateKey && info.current.name === name) {
+                        cls = 'pending'; label = 'في انتظار تسجيلك';
+                    } else {
+                        let upcoming = false;
+                        if (dateKey === todayKey) {
+                            const pt = prayerTimes.find(x => x.name === name);
+                            const mins = pt ? parseArabicTimeToMinutes(pt.time) : null;
+                            upcoming = mins !== null && mins > info.nowMin;
+                        }
+                        cls = 'idle'; label = upcoming ? 'لم يحن وقتها' : 'لم تُسجَّل';
+                    }
+                    return `<div class="mz-prow"><span>صلاة ${name}${sub ? ` <span style="font-size:10px;color:#64748b">• ${sub}</span>` : ''}</span><span class="mz-badge ${cls}">${label}</span></div>`;
+                }).join('');
+                const done = order.filter(n => { const r = findPrayerRecord(dateKey, n); return r && r.prayed; }).length;
+                return `<div class="mz-day"><div class="mz-day-head"><span class="mz-day-title">${formatDayLabel(dateKey)}</span><span class="mz-day-count">${done} / 5</span></div>${rows}</div>`;
+            }).join('');
             openModal('prayer-log-modal');
         }
 
-        function switchAdhkarSubTab(sub) {
+        function ensureAdhkarFreshForToday() {
+            const today = localDateKey(new Date());
+            if (adhkarDay === today) return false;
+            Object.keys(adhkarData).forEach(group => adhkarData[group].forEach(item => { item.count = 0; }));
+            adhkarDay = today;
+            saveStateToStorage();
+            return true;
+        }
+
+function switchAdhkarSubTab(sub) {
             adhkarSubTab = sub;
             renderCurrentView();
         }
@@ -1928,23 +2100,117 @@ ${pending.slice(0, 12).map((t, i) => `${i + 1}. ${t.title} — ${t.time}`).join(
             try { return window.Capacitor?.Plugins?.App || null; } catch (_) { return null; }
         }
 
+        const NOTIF_CHANNEL = 'mosaedi_alerts_v2';
+        const alertQueue = [];
+        const shownAlertKeys = {};
+        let alertVibeTimer = null;
+        let alertPrimaryHandler = null;
+
+        function vibrateDevice() {
+            try {
+                const haptics = window.Capacitor?.Plugins?.Haptics;
+                if (haptics && typeof haptics.vibrate === 'function') { haptics.vibrate({ duration: 700 }); return; }
+            } catch (_) {}
+            try { if (navigator.vibrate) navigator.vibrate([600, 250, 600, 250, 900]); } catch (_) {}
+        }
+
+        function stopAlertVibration() {
+            if (alertVibeTimer) { clearInterval(alertVibeTimer); alertVibeTimer = null; }
+            try { if (navigator.vibrate) navigator.vibrate(0); } catch (_) {}
+        }
+
+        function showAlertPopup(title, body, opts = {}) {
+            if (opts.key) {
+                if (shownAlertKeys[opts.key]) return;
+                shownAlertKeys[opts.key] = true;
+            }
+            const overlay = document.getElementById('mz-alert');
+            if (!overlay) return;
+            if (!overlay.classList.contains('hidden')) {
+                alertQueue.push([title, body, opts]);
+                return;
+            }
+            const isPrayer = opts.type === 'prayer';
+            const card = document.getElementById('mz-alert-card');
+            card.classList.toggle('mz-prayer', isPrayer);
+            document.getElementById('mz-alert-icon').className = 'fas ' + (isPrayer ? 'fa-mosque' : 'fa-bell');
+            document.getElementById('mz-alert-tag').textContent = isPrayer ? 'تنبيه الصلاة' : (opts.type === 'task' ? 'تنبيه مهمة' : 'مساعدي');
+            document.getElementById('mz-alert-title').textContent = title;
+            document.getElementById('mz-alert-body').textContent = body;
+            document.getElementById('mz-alert-time').textContent = new Date().toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' });
+
+            const primary = document.getElementById('mz-alert-primary');
+            alertPrimaryHandler = null;
+            primary.classList.add('hidden');
+            if (isPrayer && opts.kind === 'after') {
+                primary.textContent = 'سجّل صلاتي';
+                alertPrimaryHandler = () => openPrayerCheckModal();
+                primary.classList.remove('hidden');
+            } else if (opts.type === 'task' && opts.kind === 'at' && opts.taskTitle) {
+                primary.textContent = 'ابدأ تركيز';
+                alertPrimaryHandler = () => openPomodoro(opts.taskTitle);
+                primary.classList.remove('hidden');
+            }
+
+            overlay.classList.remove('hidden');
+            stopAlertVibration();
+            vibrateDevice();
+            let rounds = 0;
+            alertVibeTimer = setInterval(() => {
+                rounds++;
+                if (rounds >= 4) { stopAlertVibration(); return; }
+                vibrateDevice();
+            }, 2400);
+        }
+
+        function dismissAlert() {
+            stopAlertVibration();
+            document.getElementById('mz-alert').classList.add('hidden');
+            const next = alertQueue.shift();
+            if (next) setTimeout(() => showAlertPopup(next[0], next[1], next[2]), 250);
+        }
+
+        function runAlertPrimary() {
+            const handler = alertPrimaryHandler;
+            dismissAlert();
+            if (handler) setTimeout(handler, 300);
+        }
+
+        function taskPreBody(task) { return `«${task.title}» تبدأ خلال 5 دقائق (${task.time})`; }
+        function taskNowBody(task) { return `جاء موعد «${task.title}» (${task.time}).`; }
+
         async function ensureNotificationChannel() {
             const localNotif = getNativeLocalNotificationsPlugin();
             if (!localNotif) return false;
             try {
+                try { await localNotif.deleteChannel({ id: 'mosaedi_alerts' }); } catch (_) {}
                 await localNotif.createChannel({
-                    id: 'mosaedi_alerts',
+                    id: NOTIF_CHANNEL,
                     name: 'تنبيهات مساعدي',
                     description: 'تنبيهات المهام ومواقيت الصلاة',
                     importance: 5,
                     visibility: 1,
-                    vibration: true
+                    vibration: true,
+                    lights: true,
+                    lightColor: '#10B981'
                 });
                 return true;
             } catch (err) {
                 console.warn('Notification channel setup failed:', err);
                 return false;
             }
+        }
+
+        function registerNotificationListeners() {
+            const localNotif = getNativeLocalNotificationsPlugin();
+            if (!localNotif || typeof localNotif.addListener !== 'function') return;
+            const handle = (n) => {
+                const extra = n?.extra || {};
+                if (extra.type === 'prayer' && extra.kind === 'after' && extra.date && findPrayerRecord(extra.date, extra.prayerName)) return;
+                showAlertPopup(n.title || 'مساعدي', n.body || '', { type: extra.type, kind: extra.kind, key: extra.key, taskTitle: extra.taskTitle, prayerName: extra.prayerName });
+            };
+            try { localNotif.addListener('localNotificationReceived', handle); } catch (_) {}
+            try { localNotif.addListener('localNotificationActionPerformed', (ev) => handle(ev?.notification || {})); } catch (_) {}
         }
 
         async function requestSystemNotificationPermissionSilently() {
@@ -1973,7 +2239,6 @@ ${pending.slice(0, 12).map((t, i) => `${i + 1}. ${t.title} — ${t.time}`).join(
                 if (perm.display !== 'granted') return false;
                 await ensureNotificationChannel();
 
-                // Cancel only this app's reserved notification IDs, not every pending notification.
                 const pending = await localNotif.getPending();
                 const ours = (pending?.notifications || []).filter(n => n.id >= 1000 && n.id < 50000);
                 if (ours.length) await localNotif.cancel({ notifications: ours });
@@ -1986,17 +2251,31 @@ ${pending.slice(0, 12).map((t, i) => `${i + 1}. ${t.title} — ${t.time}`).join(
                     if (task.completed) return;
                     const mins = parseArabicTimeToMinutes(task.time);
                     if (mins === null) return;
-                    const dateParts = (task.date || todayISO).split('-').map(Number);
+                    const dateStr = task.date || todayISO;
+                    const dateParts = dateStr.split('-').map(Number);
                     if (dateParts.length !== 3 || dateParts.some(Number.isNaN)) return;
                     const targetDate = new Date(dateParts[0], dateParts[1] - 1, dateParts[2], Math.floor(mins / 60), mins % 60, 0);
                     const preDate = new Date(targetDate.getTime() - 5 * 60 * 1000);
-                    if (preDate > now && notifId < 49000) {
+                    if (preDate > now && notifId < 48000) {
                         scheduled.push({
                             id: notifId++,
                             title: 'تذكير بقرب موعد مهمة',
-                            body: `«${task.title}» تبدأ خلال 5 دقائق (${task.time})`,
-                            channelId: 'mosaedi_alerts',
+                            body: taskPreBody(task),
+                            channelId: NOTIF_CHANNEL,
+                            autoCancel: true,
+                            extra: { type: 'task', kind: 'pre', key: `task_${task.id}_${dateStr}_pre`, taskTitle: task.title },
                             schedule: { at: preDate, allowWhileIdle: true }
+                        });
+                    }
+                    if (targetDate > now && notifId < 48000) {
+                        scheduled.push({
+                            id: notifId++,
+                            title: 'حان موعد مهمتك',
+                            body: taskNowBody(task),
+                            channelId: NOTIF_CHANNEL,
+                            autoCancel: true,
+                            extra: { type: 'task', kind: 'at', key: `task_${task.id}_${dateStr}_at`, taskTitle: task.title },
+                            schedule: { at: targetDate, allowWhileIdle: true }
                         });
                     }
                 });
@@ -2015,19 +2294,23 @@ ${pending.slice(0, 12).map((t, i) => `${i + 1}. ${t.title} — ${t.time}`).join(
                                 id: 20000 + (dayIndex * 10) + prayerIndex,
                                 title: `حان الآن موعد صلاة ${p.name}`,
                                 body: `دخل وقت صلاة ${p.name} حسب موقعك (${p.time}).`,
-                                channelId: 'mosaedi_alerts',
+                                channelId: NOTIF_CHANNEL,
+                                autoCancel: true,
+                                extra: { type: 'prayer', kind: 'at', prayerName: p.name, date: day.date, key: `prayer_${day.date}_${p.name}_at` },
                                 schedule: { at: prayerDate, allowWhileIdle: true }
                             });
-                            const followup = new Date(prayerDate.getTime() + 15 * 60 * 1000);
-                            if (followup > now) {
-                                scheduled.push({
-                                    id: 21000 + (dayIndex * 10) + prayerIndex,
-                                    title: `تذكير بصلاة ${p.name}`,
-                                    body: 'لا تنسَ الصلاة، ويمكنك تسجيلها من تطبيق مساعدي.',
-                                    channelId: 'mosaedi_alerts',
-                                    schedule: { at: followup, allowWhileIdle: true }
-                                });
-                            }
+                        }
+                        const followup = new Date(prayerDate.getTime() + 15 * 60 * 1000);
+                        if (followup > now) {
+                            scheduled.push({
+                                id: 21000 + (dayIndex * 10) + prayerIndex,
+                                title: `صلاة ${p.name}`,
+                                body: 'صليت ولا لا؟ سجّل صلاتك من التطبيق.',
+                                channelId: NOTIF_CHANNEL,
+                                autoCancel: true,
+                                extra: { type: 'prayer', kind: 'after', prayerName: p.name, date: day.date, key: `prayer_${day.date}_${p.name}_after` },
+                                schedule: { at: followup, allowWhileIdle: true }
+                            });
                         }
                     });
                 });
@@ -2042,8 +2325,10 @@ ${pending.slice(0, 12).map((t, i) => `${i + 1}. ${t.title} — ${t.time}`).join(
             }
         }
 
-        async function sendSystemOrBannerNotification(title, body) {
-            showToast(`${title} — ${body}`);
+        async function sendSystemOrBannerNotification(title, body, opts = {}) {
+            const visible = document.visibilityState === 'visible';
+            if (visible) showAlertPopup(title, body, opts);
+            if (visible && !opts.native) return true;
             try {
                 const localNotif = getNativeLocalNotificationsPlugin();
                 if (localNotif) {
@@ -2052,7 +2337,8 @@ ${pending.slice(0, 12).map((t, i) => `${i + 1}. ${t.title} — ${t.time}`).join(
                         await ensureNotificationChannel();
                         await localNotif.schedule({ notifications: [{
                             id: Math.floor(Math.random() * 40000) + 50000,
-                            title, body, channelId: 'mosaedi_alerts',
+                            title, body, channelId: NOTIF_CHANNEL, autoCancel: true,
+                            extra: { type: opts.type, kind: opts.kind, key: opts.key, taskTitle: opts.taskTitle, prayerName: opts.prayerName },
                             schedule: { at: new Date(Date.now() + 1200), allowWhileIdle: true }
                         }] });
                         return true;
@@ -2069,7 +2355,7 @@ ${pending.slice(0, 12).map((t, i) => `${i + 1}. ${t.title} — ${t.time}`).join(
             return false;
         }
 
-        function showToast(message) {
+function showToast(message) {
             const toast = document.getElementById('smart-toast');
             const msgEl = document.getElementById('toast-message');
             if (!toast || !msgEl) return;
@@ -2116,7 +2402,7 @@ ${pending.slice(0, 12).map((t, i) => `${i + 1}. ${t.title} — ${t.time}`).join(
                         }
                     }
                     const scheduled = await scheduleNativeNotifications();
-                    await sendSystemOrBannerNotification('مساعدي', 'تم تفعيل الإشعارات. ستصلك تنبيهات المهام ومواقيت الصلاة حتى عند إغلاق التطبيق.');
+                    await sendSystemOrBannerNotification('مساعدي', 'تم تفعيل الإشعارات. ستصلك تنبيهات المهام ومواقيت الصلاة حتى عند إغلاق التطبيق.', { type: 'info', native: true, key: 'test_' + Date.now() });
                     showToast(scheduled ? 'تم تفعيل الإشعارات وجدولة التذكيرات.' : 'تم منح الإذن، لكن لم تكتمل جدولة التذكيرات.');
                     return;
                 } catch (err) {
@@ -2131,21 +2417,28 @@ ${pending.slice(0, 12).map((t, i) => `${i + 1}. ${t.title} — ${t.time}`).join(
 
         function runScheduleAlertsMonitor() {
             try {
+                ensureAdhkarFreshForToday();
                 const now = new Date();
                 const nowMinutes = now.getHours() * 60 + now.getMinutes();
-                const todayStr = now.toISOString().slice(0, 10);
+                const todayStr = localDateKey(now);
                 let stateChanged = false;
 
                 tasks.forEach(task => {
                     if (task.completed) return;
-                    if (task.date && task.date !== todayStr) return;
+                    const dateStr = task.date || todayStr;
+                    if (dateStr !== todayStr) return;
                     const taskMins = parseArabicTimeToMinutes(task.time);
                     if (taskMins === null) return;
 
                     if (!task.notifiedPre && nowMinutes >= taskMins - 5 && nowMinutes < taskMins) {
                         task.notifiedPre = true;
                         stateChanged = true;
-                        sendSystemOrBannerNotification('تذكير بقرب موعد مهمة', `"${task.title}" تبدأ خلال 5 دقائق (${task.time}).`);
+                        sendSystemOrBannerNotification('تذكير بقرب موعد مهمة', taskPreBody(task), { type: 'task', kind: 'pre', key: `task_${task.id}_${dateStr}_pre`, taskTitle: task.title });
+                    }
+                    if (!task.notifiedAt && nowMinutes >= taskMins && nowMinutes < taskMins + 3) {
+                        task.notifiedAt = true;
+                        stateChanged = true;
+                        sendSystemOrBannerNotification('حان موعد مهمتك', taskNowBody(task), { type: 'task', kind: 'at', key: `task_${task.id}_${dateStr}_at`, taskTitle: task.title });
                     }
                 });
 
@@ -2153,20 +2446,26 @@ ${pending.slice(0, 12).map((t, i) => `${i + 1}. ${t.title} — ${t.time}`).join(
                     const pMins = parseArabicTimeToMinutes(p.time);
                     if (pMins === null) return;
                     const preKey = `${todayStr}_${p.name}_pre5`;
+                    const atKey = `${todayStr}_${p.name}_at`;
                     const afterKey = `${todayStr}_${p.name}_after15`;
 
                     if (!triggeredPrayerPreAlerts[preKey] && nowMinutes >= pMins - 5 && nowMinutes < pMins) {
                         triggeredPrayerPreAlerts[preKey] = true;
                         stateChanged = true;
-                        sendSystemOrBannerNotification(`اقترب موعد صلاة ${p.name}`, `باقي 5 دقائق على أذان ${p.name} (${p.time}).`);
+                        sendSystemOrBannerNotification(`اقترب موعد صلاة ${p.name}`, `باقي 5 دقائق على أذان ${p.name} (${p.time}).`, { type: 'prayer', kind: 'pre', native: true, key: `prayer_${todayStr}_${p.name}_pre` });
                     }
 
-                    if (!triggeredPrayerFollowups[afterKey] && nowMinutes >= pMins + 15) {
+                    if (!triggeredPrayerPreAlerts[atKey] && nowMinutes >= pMins && nowMinutes < pMins + 3) {
+                        triggeredPrayerPreAlerts[atKey] = true;
+                        stateChanged = true;
+                        sendSystemOrBannerNotification(`حان الآن موعد صلاة ${p.name}`, `دخل وقت صلاة ${p.name} حسب موقعك (${p.time}).`, { type: 'prayer', kind: 'at', prayerName: p.name, key: `prayer_${todayStr}_${p.name}_at` });
+                    }
+
+                    if (!triggeredPrayerFollowups[afterKey] && nowMinutes >= pMins + 15 && nowMinutes < pMins + 120) {
                         triggeredPrayerFollowups[afterKey] = true;
                         stateChanged = true;
-                        sendSystemOrBannerNotification(`صلاة ${p.name}`, 'صليت ولا لا؟');
-                        if (document.getElementById('prayer-check-modal').classList.contains('hidden')) {
-                            openPrayerCheckModal(p.name);
+                        if (!findPrayerRecord(todayStr, p.name)) {
+                            sendSystemOrBannerNotification(`صلاة ${p.name}`, 'صليت ولا لا؟ سجّل صلاتك من التطبيق.', { type: 'prayer', kind: 'after', prayerName: p.name, key: `prayer_${todayStr}_${p.name}_after` });
                         }
                     }
                 });
@@ -2177,7 +2476,7 @@ ${pending.slice(0, 12).map((t, i) => `${i + 1}. ${t.title} — ${t.time}`).join(
             } catch (_) {}
         }
 
-        let pomoDuration = 25 * 60;
+let pomoDuration = 25 * 60;
         let pomoRemaining = pomoDuration;
         let pomoInterval = null;
         let pomoRunning = false;
@@ -2239,6 +2538,8 @@ ${pending.slice(0, 12).map((t, i) => `${i + 1}. ${t.title} — ${t.time}`).join(
 
         function bootApp() {
             loadStateFromStorage();
+            ensureAdhkarFreshForToday();
+            registerNotificationListeners();
             setupBrowserBackHandler();
             requestSystemNotificationPermissionSilently().then(granted => {
                 if (granted) scheduleNativeNotifications();
@@ -2246,7 +2547,8 @@ ${pending.slice(0, 12).map((t, i) => `${i + 1}. ${t.title} — ${t.time}`).join(
             switchTab('today');
             loadSavedPrayerLocation();
             runScheduleAlertsMonitor();
-            setInterval(runScheduleAlertsMonitor, 30000);
+            setInterval(runScheduleAlertsMonitor, 15000);
+            document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') runScheduleAlertsMonitor(); });
             setInterval(() => { if (prayerLocation) refreshPrayerTimesFromLocation(false, true); }, 6 * 60 * 60 * 1000);
         }
 
